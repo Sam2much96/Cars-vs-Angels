@@ -1,0 +1,35 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/angels/angel.gd" id="1"]
+[ext_resource type="PackedScene" path="res://features/angels/angel.glb" id="2"]
+[ext_resource type="PackedScene" path="res://features/angels/death_fx.tscn" id="3"]
+
+[sub_resource type="SphereShape3D" id="body"]
+radius = 1.0
+
+[sub_resource type="CapsuleShape3D" id="sensor"]
+radius = 2.5
+height = 8.0
+
+[node name="Angel" type="CharacterBody3D"]
+script = ExtResource("1")
+death_fx = ExtResource("3")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("body")
+
+[node name="Model" parent="." instance=ExtResource("2")]
+
+[node name="Glow" type="OmniLight3D" parent="."]
+light_color = Color(1, 0.878431, 0.376471, 1)
+light_energy = 1.5
+omni_range = 30.0
+
+[node name="Sensor" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sensor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+shape = SubResource("sensor")

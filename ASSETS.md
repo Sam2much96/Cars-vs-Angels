@@ -30,6 +30,7 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | `music/songs/Seabase X - No Waves.ogg`, `music/songs/beaach sex chike san.ogg` | The README mentions "our downloaded music pack" — source unknown. |
 | `music/sfx/car-acceleration-inside-car.ogg` | Source unknown. |
 | `features/player/footsteps.ogg` (the web repo's `walking.ogg`) | Source unknown. |
+| `features/angels/angel.glb` (the web repo's `BiblicallyAcurateAngel.glb`, re-exported without meshopt compression) | Source unknown — **to confirm**. |
 | `features/birds/bird.glb`, `features/birds/dragon.glb` | Exported with three.js' GLTFExporter (r181), with procedurally named bones — possibly made in code by the author; **source to confirm**. |
 | `features/rain/rain_loop.ogg` (the web repo's `rain_loop.ogg`, re-encoded from Opus to Vorbis) | Source unknown. |
 | `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |

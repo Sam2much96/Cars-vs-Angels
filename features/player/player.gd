@@ -55,6 +55,7 @@ var _skeleton: Skeleton3D
 var _ragdoll: PhysicalBoneSimulator3D
 var _kick_timer := -1.0
 var _kick_hit_done := false
+var _push_velocity := Vector3.ZERO
 
 @onready var model: Node3D = $Model
 @onready var footsteps: AudioStreamPlayer3D = $Footsteps
@@ -103,9 +104,15 @@ func _physics_process(delta: float) -> void:
 		var right := Vector3(basis.x.x, 0.0, basis.x.z).normalized()
 		direction = (right * input.x - forward * input.y).normalized()
 
-	velocity.x = direction.x * move_speed
-	velocity.z = direction.z * move_speed
-	velocity.y = 0.0 if is_on_floor() else velocity.y - gravity * delta
+	velocity.x = direction.x * move_speed + _push_velocity.x
+	velocity.z = direction.z * move_speed + _push_velocity.z
+	if _push_velocity.y > 0.0:
+		velocity.y = _push_velocity.y
+	elif is_on_floor():
+		velocity.y = 0.0
+	else:
+		velocity.y -= gravity * delta
+	_push_velocity = Vector3(_push_velocity.x, 0.0, _push_velocity.z).move_toward(Vector3.ZERO, 30.0 * delta)
 	move_and_slide()
 
 	if direction != Vector3.ZERO:
@@ -196,6 +203,11 @@ func _land_kick() -> void:
 
 
 # ── Health and ragdoll ───────────────────────────────────────────────────────
+
+## Knocks the player back (an angel's shove): `push_velocity` fades over about half a second.
+func push(push_velocity: Vector3) -> void:
+	_push_velocity = push_velocity
+
 
 ## Turns the player into a ragdoll. `impulse` pushes the body as it falls.
 func die(impulse := Vector3.ZERO) -> void:

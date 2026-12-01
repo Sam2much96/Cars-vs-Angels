@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/angels/death_fx.gd" id="1"]
+
+[sub_resource type="StandardMaterial3D" id="spark"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+billboard_mode = 3
+particles_anim_h_frames = 1
+particles_anim_v_frames = 1
+albedo_color = Color(1, 0.866667, 0.266667, 1)
+
+[sub_resource type="QuadMesh" id="quad"]
+material = SubResource("spark")
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="Gradient" id="fade"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 0)
+
+[node name="AngelDeathFX" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Sparks" type="CPUParticles3D" parent="."]
+emitting = false
+amount = 80
+lifetime = 1.6
+one_shot = true
+explosiveness = 1.0
+mesh = SubResource("quad")
+direction = Vector3(0, 1, 0)
+spread = 180.0
+gravity = Vector3(0, -6, 0)
+initial_velocity_min = 4.0
+initial_velocity_max = 13.0
+color_ramp = SubResource("fade")
+
+[node name="Flash" type="CanvasLayer" parent="."]
+layer = 6
+
+[node name="Rect" type="ColorRect" parent="Flash"]
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 0.972549, 0.8, 0.85)

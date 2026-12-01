@@ -26,6 +26,7 @@ README describing it and the web code it was ported from.
 | Gems: spinning pickups worth $1 000 | [features/gems](features/gems/README.md) | `src/Level/Gems.ts` |
 | Navigation grid: A* paths around buildings | [features/navigation](features/navigation/README.md) | `src/Nav/NavGrid.ts` |
 | Civilians: wandering, run over, tumbling bodies | [features/npcs](features/npcs/README.md) | `src/Characters/NPC.ts` |
+| Angels: glowing hunters, spawner, death burst | [features/angels](features/angels/README.md) | `src/Characters/Enemy.ts`, `AngelSpawner.ts`, `src/FX/AngelDeathFX.ts` |
 
 ## Controls
 

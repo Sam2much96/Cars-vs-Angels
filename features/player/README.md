@@ -60,4 +60,5 @@ marked "remove before shipping".
 - `Game.player` points to the player; it is in the `player` group.
 - `joystick_axis` is the left on-screen joystick's input, written by the touch controls.
 - `interact()` and `attack()` are what the on-screen buttons call.
+- `push(velocity)` knocks the player back; the push fades over about half a second.
 - `fps_controlled` hands movement to first-person mode.
