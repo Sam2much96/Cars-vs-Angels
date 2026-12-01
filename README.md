@@ -19,6 +19,7 @@ README describing it and the web code it was ported from.
 | HUD: clock, cash, health | [features/hud](features/hud/README.md) | `src/UI/UI.tsx`, `styles.css` |
 | Vehicle: driving, braking, flight mode, engine sound | [features/vehicle](features/vehicle/README.md) | `src/Vehicle/Vehicle.ts` |
 | Third-person orbit camera | [features/camera](features/camera/README.md) | `src/Camera/CameraController.ts` |
+| Player on foot: walking, car entry, flying kick, ragdoll | [features/player](features/player/README.md) | `src/Characters/Human.ts` |
 
 ## Controls
 
@@ -28,6 +29,8 @@ README describing it and the web code it was ported from.
 | Brake | Space |
 | Fly / land (in the car) | P / O |
 | Orbit the camera | J L I K, or right mouse button + drag |
+| Get in / out of the car | E |
+| Flying kick | X |
 
 ## Building
 

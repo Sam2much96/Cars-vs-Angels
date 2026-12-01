@@ -25,6 +25,8 @@ enum {DRIVING, FLYING}
 @export var max_steer: float = 0.6
 @export var steer_speed: float = 5.0
 @export var brake_force: float = 5.0
+## Share of brake_force applied while nobody drives the car.
+@export var parking_brake: float = 0.5
 
 # ── Flight (Vehicle.ts: thrust, lift, turn; forces there were for a 5 000 kg car,
 #    here they are accelerations so they hold for any mass) ─────────────────────
@@ -79,6 +81,8 @@ func _physics_process(delta: float) -> void:
 	FallingBelowMap = global_position.y < void_height
 	_update_engine_audio()
 	if not is_driving:
+		# Parking brake: an empty car does not roll away.
+		brake = brake_force * parking_brake
 		return
 
 	if Input.is_action_just_pressed("fly") or Input.is_action_pressed("fly"):
@@ -95,6 +99,7 @@ func _physics_process(delta: float) -> void:
 
 
 func _drive(delta: float) -> void:
+	brake = 0.0
 	# Steering eases toward its target, as Vehicle.ts' currentSteer does.
 	var target := Input.get_axis("right", "left") * max_steer
 	_current_steer += (target - _current_steer) * minf(1.0, steer_speed * delta)
