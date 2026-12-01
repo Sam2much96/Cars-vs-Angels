@@ -24,6 +24,7 @@ README describing it and the web code it was ported from.
 | Rain: dots and streaks on the GPU, rain sound | [features/rain](features/rain/README.md) | `src/Level/Rain.ts` |
 | Birds circling the city, and a dragon scene | [features/birds](features/birds/README.md) | `src/Level/Birds.ts`, `src/Characters/Dragon.ts` |
 | Gems: spinning pickups worth $1 000 | [features/gems](features/gems/README.md) | `src/Level/Gems.ts` |
+| Navigation grid: A* paths around buildings | [features/navigation](features/navigation/README.md) | `src/Nav/NavGrid.ts` |
 
 ## Controls
 
