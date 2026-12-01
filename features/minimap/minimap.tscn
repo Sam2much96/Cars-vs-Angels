@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/minimap/minimap.gd" id="1"]
+[ext_resource type="Shader" path="res://features/minimap/round.gdshader" id="2"]
+
+[sub_resource type="ViewportTexture" id="map"]
+viewport_path = NodePath("Viewport")
+
+[sub_resource type="ShaderMaterial" id="round"]
+shader = ExtResource("2")
+
+[node name="Minimap" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1")
+
+[node name="Viewport" type="SubViewport" parent="."]
+size = Vector2i(256, 256)
+render_target_update_mode = 1
+
+[node name="Camera" type="Camera3D" parent="Viewport"]
+projection = 1
+size = 300.0
+near = 1.0
+far = 500.0
+
+[node name="Frame" type="TextureRect" parent="."]
+material = SubResource("round")
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -224.0
+offset_right = 224.0
+offset_bottom = -24.0
+grow_vertical = 0
+mouse_filter = 2
+texture = SubResource("map")
+expand_mode = 1
+
+[node name="Blips" type="Control" parent="Frame"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

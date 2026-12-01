@@ -29,6 +29,7 @@ README describing it and the web code it was ported from.
 | Angels: glowing hunters, spawner, death burst | [features/angels](features/angels/README.md) | `src/Characters/Enemy.ts`, `AngelSpawner.ts`, `src/FX/AngelDeathFX.ts` |
 | Missions: markers, HUD, four missions and four templates | [features/missions](features/missions/README.md) | `src/Missions/` |
 | First-person shooter mode: two blasters, hit marker | [features/fps](features/fps/README.md) | `src/FPS/`, `src/UI/FPSOverlay.tsx` |
+| Minimap: rotating radar with blips | [features/minimap](features/minimap/README.md) | `src/Minimap/Minimap.ts` |
 
 ## Controls
 

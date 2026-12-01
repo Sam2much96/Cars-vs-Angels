@@ -121,6 +121,8 @@ func _make_mesh(count: int, length: float, width: float) -> MeshInstance3D:
 	instance.mesh = mesh
 	instance.material_override = material
 	instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	# Visual layer 2: drawn by the main camera, hidden from the minimap's.
+	instance.layers = 2
 	instance.visible = false
 	add_child(instance)
 	return instance

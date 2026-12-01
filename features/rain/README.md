@@ -45,3 +45,5 @@ point size), streaks are 1.8 m long and 0.035 m wide.
 
 The web version's `rain_loop.ogg` is Opus, which Godot does not decode, so it was
 re-encoded to Ogg Vorbis (44.1 kHz stereo) for this port.
+
+The drops are on visual layer 2, so the minimap does not draw them.
