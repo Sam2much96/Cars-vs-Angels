@@ -15,7 +15,7 @@
 # (2) Refactor to use Camera Shake fx to simulate player movement
 
 
-extends KinematicBody
+extends CharacterBody3D
 # functions:
 # (1) controls the 3d player animation
 # (2) controlls the 3d player movement
@@ -26,13 +26,12 @@ extends KinematicBody
 # (3) port fps shooter state from godot 4 kenny starter kit
 
 # animation player nodes
-onready var anim : AnimationPlayer = $AnimationTree/AnimationPlayer
+@onready var anim : AnimationPlayer = $AnimationTree/AnimationPlayer
 
 # player states
 enum {WALKING,RUNNING, ATTACK, ENTER_VEHICLE, EXIT_VEHICLE, DRIVING, SWIMMING}
 
 var state = WALKING
-var velocity := Vector3.ZERO
 
 # Movement parameters
 # to do :

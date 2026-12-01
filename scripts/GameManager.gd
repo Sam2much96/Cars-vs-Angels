@@ -20,9 +20,9 @@ extends Node
 
 class_name GM
 
-export (bool) var isGameActive
-export (bool) var isGamePaused
-export (bool) var show_wallet
+@export var isGameActive: bool
+@export var isGamePaused: bool
+@export var show_wallet: bool
 
 
 # Buttons
@@ -36,7 +36,7 @@ var titleScreen : PackedScene
 #var walletText : Label
 #var menu_text : Label
 
-onready var car_object : VehicleBody
+@onready var car_object : VehicleBody3D
 
 func _ready():
 	# Start game

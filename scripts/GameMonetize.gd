@@ -15,7 +15,7 @@ extends Node
 func _ready():
 	
 	# trigger the game monetize sdk ads 
-	if Engine.has_singleton("JavaScript"):
-		JavaScript.eval("ShowBanner();") # works
+	if OS.has_feature("web"):
+		JavaScriptBridge.eval("ShowBanner();") # works
 
 

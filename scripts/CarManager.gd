@@ -1,4 +1,4 @@
-extends Spatial
+extends Node3D
 
 # features:
 # (1) manages the car vehicle body state

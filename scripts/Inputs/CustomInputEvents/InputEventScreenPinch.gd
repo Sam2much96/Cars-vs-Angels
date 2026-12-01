@@ -35,6 +35,7 @@ func _init(dict):
 		relative -= distance
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventScreenPinch : position=" + str(position) + ", relative=" + str(relative) +", distance ="+str(distance) +", speed=" + str(speed)
 

@@ -24,13 +24,13 @@ extends Node
 
 class_name Music
 
-export (bool) var Enabled : bool
-export (bool) var sfx_on : bool
+@export var Enabled: bool
+@export var sfx_on: bool
 #export (int) var volume # volume controller code is not yet written
-export (int) var play_back_position : int
-export (int) var track_length : int
+@export var play_back_position: int
+@export var track_length: int
 
-export(String, FILE, "*.ogg") var music_track : String = ""
+@export_file("*.ogg") var music_track : String = ""
 
 
 # Audio FX Enumeration
@@ -41,30 +41,30 @@ LIMITER, LOW_PASS_FILTER, LOW_SHELF_FILTER, NOTCH_FILTER, PANNER, PHASER, PITCH_
 RECORD, REVERB, SPECTRUM_ANALYSER, STERIO_ENCHANCE
  }
 
-export (Dictionary) var default_playlist = {
+@export var default_playlist: Dictionary = {
 	0: "res://music/songs/beaach sex chike san.ogg",
 	1:"res://music/songs/Seabase X - No Waves.ogg"
 
 }
-export (Dictionary) var carSfx = {0: "res://music/sfx/car-acceleration-inside-car.ogg"}
-export (Dictionary) var citySfx = {0: ""}
+@export var carSfx: Dictionary = {0: "res://music/sfx/car-acceleration-inside-car.ogg"}
+@export var citySfx: Dictionary = {0: ""}
 
-onready var stream : String = "" 
+@onready var stream : String = "" 
 
 # music and sfx players
-onready var A : AudioStreamPlayer = get_node("A")
-onready var B : AudioStreamPlayer = get_node("B")
-onready var C : AudioStreamPlayer = get_node("C")
-onready var D : AudioStreamPlayer = get_node("D")
+@onready var A : AudioStreamPlayer = get_node("A")
+@onready var B : AudioStreamPlayer = get_node("B")
+@onready var C : AudioStreamPlayer = get_node("C")
+@onready var D : AudioStreamPlayer = get_node("D")
 
-onready var my_nodes = [A,B,C,D]
+@onready var my_nodes = [A,B,C,D]
 
 
-onready var current_track : String
-onready var music_bus_2 = AudioServer.get_bus_index(B.bus)
-onready var music_bus = AudioServer.get_bus_index(A.bus)
+@onready var current_track : String
+@onready var music_bus_2 = AudioServer.get_bus_index(B.bus)
+@onready var music_bus = AudioServer.get_bus_index(A.bus)
 
-onready var transitions = $AnimationPlayer
+@onready var transitions = $AnimationPlayer
 
 # singleton pointers
 #onready var safe_Utils = get_node("/root/Utils")
@@ -97,12 +97,12 @@ MUSIC SHUFFLE
 """
 # Shuffles A Dictionary, Returns a string
 static func shuffle (playlist : Dictionary) -> String:
-	var track = int(rand_range(-1,playlist.size())) #selects a random track number
+	var track = int(randf_range(-1,playlist.size())) #selects a random track number
 	#print_debug("selected Item After Shuffle: ",playlist[track]) # for debugging purposes only
 	return playlist[track]
 
 static func shuffle_array(_fx : Array) -> int : # selects a random number of an array
-	var sel = int (rand_range(-1,_fx.size()))
+	var sel = int (randf_range(-1,_fx.size()))
 	return _fx[sel]
 
 
@@ -122,8 +122,8 @@ func play(_stream: String):
 	#print_stack()
 	#print_debug('Stream:', _stream,'Music Track',music_track,"Current Track: ", current_track)
 	if _stream == null: return # guard clauses
-	if _stream.empty(): return
-	if _stream.empty() : # debug
+	if _stream.is_empty(): return
+	if _stream.is_empty() : # debug
 		push_error('Music stream is null, fix')
 		
 	if !Enabled : return
@@ -139,7 +139,7 @@ func play(_stream: String):
 		#Music_streamer_3.stop() #hacky fix
 		return
 	
-	if current_track == "b" or current_track.empty(): # current track is initially empty, then it's set to a
+	if current_track == "b" or current_track.is_empty(): # current track is initially empty, then it's set to a
 		print_debug("Load Track B: ", current_track, "/", _stream)
 		A.stream = load(_stream)
 		transitions.play("BtoA")

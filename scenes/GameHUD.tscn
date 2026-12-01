@@ -1,89 +1,93 @@
-[gd_scene load_steps=4 format=2]
+[gd_scene format=3]
 
-[ext_resource path="res://scripts/TouchInput.gd" type="Script" id=1]
-[ext_resource path="res://themes/gta_style_theme.theme" type="Theme" id=2]
-[ext_resource path="res://scripts/GameHUDv2.gd" type="Script" id=4]
+[ext_resource type="Script" path="res://scripts/TouchInput.gd" id="1"]
+[ext_resource type="Theme" path="res://themes/gta_style_theme.theme" id="2"]
+[ext_resource type="Script" path="res://scripts/GameHUDv2.gd" id="4"]
 
-[node name="GameHUD" type="CanvasLayer"]
-script = ExtResource( 4 )
+[node name="GameHUD" type="CanvasLayer" unique_id=263737226]
+script = ExtResource("4")
 
-[node name="TouchInput" type="Control" parent="."]
+[node name="TouchInput" type="Control" parent="." unique_id=175356197]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-script = ExtResource( 1 )
+script = ExtResource("1")
 
-[node name="TopLeft" type="VBoxContainer" parent="."]
+[node name="TopLeft" type="VBoxContainer" parent="." unique_id=171986245]
+anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-margin_left = -148.0
-margin_top = 24.0
-margin_right = -12.0
-margin_bottom = 104.0
+offset_left = -148.0
+offset_top = 24.0
+offset_right = -12.0
+offset_bottom = 104.0
 alignment = 1
 
-[node name="time" type="Label" parent="TopLeft"]
-margin_right = 136.0
-margin_bottom = 38.0
-theme = ExtResource( 2 )
-custom_colors/font_color = Color( 0.960784, 0.94902, 0.196078, 1 )
+[node name="time" type="Label" parent="TopLeft" unique_id=1329616343]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(0.960784, 0.94902, 0.196078, 1)
 text = "09:08"
 
-[node name="cash2" type="Label" parent="TopLeft"]
-margin_top = 42.0
-margin_right = 136.0
-margin_bottom = 80.0
-theme = ExtResource( 2 )
+[node name="cash2" type="Label" parent="TopLeft" unique_id=1785960125]
+layout_mode = 2
+theme = ExtResource("2")
 text = "$10000000"
 
-[node name="health" type="Label" parent="TopLeft"]
-margin_top = 84.0
-margin_right = 136.0
-margin_bottom = 122.0
-theme = ExtResource( 2 )
-custom_colors/font_color = Color( 1, 0, 0, 1 )
+[node name="health" type="Label" parent="TopLeft" unique_id=1879910091]
+layout_mode = 2
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(1, 0, 0, 1)
 text = "100"
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=1586631613]
 visible = false
-margin_right = 997.0
-margin_bottom = 615.0
+offset_right = 997.0
+offset_bottom = 615.0
 
-[node name="DialogPopup" type="Popup" parent="."]
-visible = true
-margin_right = 40.0
-margin_bottom = 40.0
+[node name="DialogPopup" type="Control" parent="." unique_id=1061651789]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="ColorRect" type="ColorRect" parent="DialogPopup"]
+[node name="ColorRect" type="ColorRect" parent="DialogPopup" unique_id=1681273148]
+layout_mode = 0
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-margin_left = -20.0
-margin_top = -20.0
-margin_right = 2208.0
-margin_bottom = 836.0
-color = Color( 0, 0, 0, 0.376471 )
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 2208.0
+offset_bottom = 836.0
+color = Color(0, 0, 0, 0.376471)
 
-[node name="Label" type="Label" parent="DialogPopup"]
-margin_left = 467.0
-margin_top = 166.0
-margin_right = 570.0
-margin_bottom = 286.0
-theme = ExtResource( 2 )
-custom_colors/font_color = Color( 0.709804, 0.705882, 0.345098, 1 )
+[node name="Label" type="Label" parent="DialogPopup" unique_id=1791800483]
+layout_mode = 0
+offset_left = 467.0
+offset_top = 166.0
+offset_right = 570.0
+offset_bottom = 286.0
+theme = ExtResource("2")
+theme_override_colors/font_color = Color(0.709804, 0.705882, 0.345098, 1)
 text = "cars vs
 Angels"
-align = 1
+horizontal_alignment = 1
 
-[node name="minimap" type="Control" parent="."]
-margin_right = 40.0
-margin_bottom = 40.0
+[node name="minimap" type="Control" parent="." unique_id=404766361]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="MiniMap" type="TextureRect" parent="minimap"]
-margin_right = 40.0
-margin_bottom = 40.0
+[node name="MiniMap" type="TextureRect" parent="minimap" unique_id=1053174143]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
-[node name="ClockTimer" type="Timer" parent="."]
+[node name="ClockTimer" type="Timer" parent="." unique_id=1489410436]
 autostart = true
 
 [connection signal="timeout" from="ClockTimer" to="." method="update_clock"]

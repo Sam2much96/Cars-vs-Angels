@@ -12,7 +12,9 @@
 class_name InputEventSingleScreenDrag
 extends InputEventAction
 
-var position : Vector2 setget set_position, get_position
+# Godot 3 setget only fired on external access; Godot 4 would also fire it
+# inside _init(), so the setter/getter are kept as plain methods instead.
+var position : Vector2
 var relative
 var speed
 
@@ -22,6 +24,7 @@ func _init(e):
 	speed = e.speed
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventSingleScreenDrag : position=" + str(position) + ", relative=" + str(relative) + ", speed=" + str(speed)
 

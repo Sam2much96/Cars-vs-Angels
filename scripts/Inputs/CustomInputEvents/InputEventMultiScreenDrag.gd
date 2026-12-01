@@ -16,6 +16,7 @@ func _init(dict):
 		self.speed    = get_events_property_avg(dict,"speed")
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventMultiScreenDrag : position=" + str(position) + ", relative=" + str(relative) + ", speed=" + str(speed)
 

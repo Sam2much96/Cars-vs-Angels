@@ -14,17 +14,18 @@
 extends Node
 
 
-export(int) var screenOrientation : int 
-export (Vector2) var viewport_size : Vector2
-export (Vector2) var center_of_viewport : Vector2 
+@export var screenOrientation: int 
+@export var viewport_size: Vector2
+@export var center_of_viewport: Vector2 
 
-export (Array) var EnemyObjPool : Array = [] #Stores shared pointer to enemy Mob instances
+@export var EnemyObjPool: Array = [] #Stores shared pointer to enemy Mob instances
 
-onready var dir : Directory = Directory.new() # Global FIle And Directory Paths
-onready var file : File = File.new()
+# Godot 4: File/Directory objects no longer exist. File access is done with
+# the static FileAccess / DirAccess helpers, so no shared instances are kept.
+@onready var dir : DirAccess = DirAccess.open("user://") # Global DirAccess Path
 
 
-class Player_utils extends Reference :
+class Player_utils extends RefCounted :
 	
 	
 	
@@ -38,7 +39,7 @@ class Player_utils extends Reference :
 		var Globals = scene_tree.get_node("/root/Globals")
 		Globals.players.append( scene_tree.get_nodes_in_group('player') )#gets all player nodes in the scene
 		 #it shows deleted object once player is despawns.
-		if Globals.players.empty() == true: #error catcher 1            
+		if Globals.players.is_empty() == true: #error catcher 1            
 			Globals.players.clear()
 		#
 		if Globals.player == null:
@@ -69,7 +70,7 @@ static func array_to_string(arr: Array) -> String:
 	# This is a simple encoding formulae for input and state buffer to reduce data packet size
 	var s = ""
 	for i in arr:
-		s += String(i)
+		s += str(i)
 	return s
 
 static func int_to_array(data : int)-> Array:
@@ -89,11 +90,11 @@ static func int_to_array(data : int)-> Array:
 	# Convert bytes to Megabytes
 static func _ram_convert(bytes) :
 	if bytes >= int(1):
-		var _mb = String(round(float(bytes) / 1_048_576))
+		var _mb = str(round(float(bytes) / 1_048_576))
 		return _mb
 
 "Memory Leak/ Orphaned Nodes Management System"
-class MemoryManagement extends Reference :
+class MemoryManagement extends RefCounted :
 	# To-Do: Method Should Implement a THread
 	
 	static func queue_free_children(node: Node) -> void:
@@ -116,39 +117,37 @@ class MemoryManagement extends Reference :
 					i.queue_free()
 
 	#prints all orphaned nodes in project
-	static func memory_leak_management(from : Node):
-		return from.print_stray_nodes() 
+	static func memory_leak_management(_from : Node):
+		Node.print_orphan_nodes()
 
 
 "Functions Class"
 
-class Functions extends Reference:
+class Functions extends RefCounted:
 	# Shared Functions Class
 	
 
 	
-	static func hasSave(utilsFile: File) -> bool:
+	static func hasSave(_utilsFile = null) -> bool:
 		#var safe_Utils = safeTree.get_root().get_node("/root/Utils")
 		# simple logic to check if the player already has a saved file
-		var save_game = utilsFile
-		
-		if save_game.file_exists("user://savegeme.save"):
+		if FileAccess.file_exists("user://savegeme.save"):
 			return true
 		else : return false
 	
-	static func deleteSave(utilsFile : File, utilsDir : Directory):
+	static func deleteSave(_utilsFile = null, _utilsDir = null):
 		 # Deletes the game's save file and resets all player stats and settings
-		if utilsFile.file_exists("user://savegeme.save"):
+		if FileAccess.file_exists("user://savegeme.save"):
 			print_debug("deleting save file user://savegeme.save")
 			
 			# delete the file using directory
-			utilsDir.remove("user://savegeme.save")
+			DirAccess.remove_absolute("user://savegeme.save")
 	
-	static func change_scene_to(scene : PackedScene, tree : SceneTree): #Loads scenes faster?
+	static func change_scene_to_packed(scene : PackedScene, tree : SceneTree): #Loads scenes faster?
 		#print_stack()
 		if scene != null: 
 			var Globals = tree.get_node("/root/Globals")
-			tree.change_scene_to(scene)
+			tree.change_scene_to_packed(scene)
 			Globals.update_curr_scene()
 			return   
 
@@ -160,8 +159,8 @@ class Functions extends Reference:
 	static func LoadLargeScene(
 		_to_load : String, 
 		scene_resource : PackedScene, 
-		_o : ResourceInteractiveLoader, 
-		scene_loader : ResourceLoader, 
+		_o, # unused in Godot 4 (kept for call compatibility)
+		scene_loader, # unused in Godot 4 (kept for call compatibility)
 		_loading_resource : bool, 
 		a: float , 
 		b : float, 
@@ -171,41 +170,30 @@ class Functions extends Reference:
 		print_debug("Loading Large Scene")
 		if _to_load != "" && scene_resource == null:
 			var time_max = 50000 #sets an estimate maximum time to load scene
-			var t = OS.get_ticks_msec()
+			var t = Time.get_ticks_msec()
 			
 			
-			_o= (scene_loader.load_interactive(_to_load)) #function returns a resourceInteractiveLoader
-
-			scene_loader.load_interactive(_to_load) #function returns a resourceInteractiveLoader
+			# Godot 4: ResourceInteractiveLoader was replaced by threaded loading
+			ResourceLoader.load_threaded_request(_to_load)
 			
 		
 			print_debug (" Loader Debug Outer loop >>> Inner Loop")
-			while OS.get_ticks_msec() < (t + time_max) && _o != null: 
-
-				var err = _o.poll()
-				#loading_resource = true
+			while Time.get_ticks_msec() < (t + time_max): 
+				var progress_arr : Array = []
+				var status = ResourceLoader.load_threaded_get_status(_to_load, progress_arr)
 				
-				push_warning("_q: "+str(scene_resource)+" _r: "+str(_to_load)+" Error: "+str(err)+"Loop Debug") #Debugger
-				
-				
-				
-				if err == ERR_FILE_EOF: # Finished Loading #Works
+				if status == ResourceLoader.THREAD_LOAD_LOADED: # Finished Loading
 					_loading_resource = false
 					
-					scene_resource = (_o.get_resource()) 
+					scene_resource = ResourceLoader.load_threaded_get(_to_load)
 					print_debug (scene_resource , "Resource Loaded")
-					push_warning (str(scene_resource) + "Resource Loaded")
 					
 					break
-					#return _q
 				# Tracks Scene Resource Progress. 
 				# Should be exportable to UI/ UX
-				elif err == OK: #works
-					a = _o.get_stage()
-					b = _o.get_stage_count() 
-					progress = (b/a) 
-					print_debug (a, "/",b,'/',"Progress: ", progress) #progress Debug?
-					push_warning (str(a)+ "/"+str(b)+'/'+"Progress: "+ str(progress)) #progress Debug?
+				elif status == ResourceLoader.THREAD_LOAD_IN_PROGRESS:
+					progress = progress_arr[0] if not progress_arr.is_empty() else 0.0
+					OS.delay_msec(10)
 				
 				
 				else: # Error during loading
@@ -247,8 +235,10 @@ class Functions extends Reference:
 		var safe_Screen = safe_HUD.TouchInterface
 		
 		var save_dict : Dictionary = {}
-		var save_game = safe_Utils.file #File.new() #Utils.file 
-		save_game.open("user://savegeme.save", File.WRITE_READ)
+		var save_game := FileAccess.open("user://savegeme.save", FileAccess.WRITE)
+		if save_game == null:
+			push_error("could not open save file: " + str(FileAccess.get_open_error()))
+			return false
 		#if !player.empty():
 		#	save_dict.player = player #saves the player node 
 		#if spawn_x != 0:
@@ -256,15 +246,15 @@ class Functions extends Reference:
 		#if spawn_y != 0:
 		#	save_dict.spawn_y =spawn_y
 		
-		if not safe_Globals.current_level.empty() :
+		if not safe_Globals.current_level.is_empty() :
 			save_dict.current_level = safe_Globals.current_level
 		
 		# Inventory List is saved individually
-		if !safe_Inv.list().empty():
+		if !safe_Inv.list().is_empty():
 			save_dict.inventory = safe_Inv.list()
-		if !safe_Quest.get_quest_list().empty():
+		if !safe_Quest.get_quest_list().is_empty():
 			save_dict.quests = safe_Quest.get_quest_list()
-		if not safe_Globals.os.empty():
+		if not safe_Globals.os.is_empty():
 			save_dict.os = safe_Globals.os
 		if safe_Globals.kill_count != 0 :
 			save_dict.kill_count = safe_Globals.kill_count
@@ -282,14 +272,14 @@ class Functions extends Reference:
 			save_dict.music = int(safe_Music.enable) #add other variables to save
 		
 		# Language is saved independently
-		if not safe_Diag.language.empty():
+		if not safe_Diag.language.is_empty():
 			save_dict.languague = safe_Diag.language
 		
 		# Control Settings
 		# Vibration
 		save_dict.vibrate = int(safe_Screen.vibrate_)
 		
-		save_game.store_line(to_json(save_dict))
+		save_game.store_line(JSON.stringify(save_dict))
 		save_game.close()
 		print ("saved gameplay")
 		return true
@@ -314,20 +304,23 @@ class Functions extends Reference:
 		# an on device json file
 		var safe_Utils = safeTree.get_root().get_node("/root/Utils") 
 
-		var save_game : File = safe_Utils.file #= File.new()
-		var save_dict : Dictionary
+		var save_dict
 		
-		if not save_game.file_exists("user://savegeme.save"):
+		if not FileAccess.file_exists("user://savegeme.save"):
 			push_error("no saved game file in user://savegame.save")
 			return false
-		var err = save_game.open("user://savegeme.save", File.READ)
-		var length = save_game.get_len() # checks for corrupted
-		if err == OK && length > 0:
+		var save_game := FileAccess.open("user://savegeme.save", FileAccess.READ)
+		if save_game == null:
+			return false
+		var length = save_game.get_length() # checks for corrupted
+		if length > 0:
 			# Bug :
 			# (1) Code doesn't account for corrupted save files (fixed)
 			#print_debug("Save file debug 1 : ", length)
 			
-			save_dict = parse_json(save_game.get_line())
+			var test_json_conv = JSON.new()
+			test_json_conv.parse(save_game.get_line())
+			save_dict = test_json_conv.get_data()
 			if typeof(save_dict) != TYPE_DICTIONARY:
 				return false
 			
@@ -453,13 +446,14 @@ class Functions extends Reference:
 		#var safe_Screen = safe_HUD.TouchInterface
 		
 		
-		var save_game = safe_Utils.file 
-		if (!save_game): save_game = File.new()
-		
-		if not save_game.file_exists("user://savegeme.save"):
+		if not FileAccess.file_exists("user://savegeme.save"):
 			return false
-		save_game.open("user://savegeme.save", File.READ)
-		var save_dict = parse_json(save_game.get_line())
+		var save_game := FileAccess.open("user://savegeme.save", FileAccess.READ)
+		if save_game == null:
+			return false
+		var test_json_conv = JSON.new()
+		test_json_conv.parse(save_game.get_line())
+		var save_dict = test_json_conv.get_data()
 		if typeof(save_dict) != TYPE_DICTIONARY:
 			return false
 		
@@ -516,7 +510,7 @@ class Functions extends Reference:
 
 		return Vector2(length, breadth)
  
-	static func edge_length(point_data: PoolVector2Array) -> Vector2:
+	static func edge_length(point_data: PackedVector2Array) -> Vector2:
 	# Caclulates the Edge Length of a 4 Point Structure
 	# Calculates the distance between 2 points
 	# Source : https://stackoverflow.com/questions/7475004/calculate-width-and-height-from-4-points-of-a-polygon
@@ -527,11 +521,11 @@ class Functions extends Reference:
 
 
 "Procedural Generation"
-class procedural extends Reference:
+class procedural extends RefCounted:
 	# Bug: Maxes Out Static Memory, Refactored to use dynamic memeory instead
 	#
 	
-	static func genereate(simplex_noise : OpenSimplexNoise, 
+	static func genereate(simplex_noise : FastNoiseLite, 
 	world_seed : String, 
 	noise_octaves : int, 
 	noise_period : int, 
@@ -546,10 +540,12 @@ class procedural extends Reference:
 		simplex_noise.seed = world_seed.hash()
 		
 		# set simplex noise using Editor values
-		simplex_noise.octaves = noise_octaves
-		simplex_noise.period = noise_period
-		simplex_noise.persistence = noise_persistence
-		simplex_noise.lacunarity = noise_lacunarity
+		# Godot 4 FastNoiseLite: period -> frequency, persistence -> fractal_gain
+		simplex_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX
+		simplex_noise.fractal_octaves = noise_octaves
+		simplex_noise.frequency = 1.0 / max(noise_period, 1)
+		simplex_noise.fractal_gain = noise_persistence
+		simplex_noise.fractal_lacunarity = noise_lacunarity
 		
 		# Loop to every tile within Map Area Co-ordinates
 		for x in range( round(-map_width) / 2, round(map_width) / 2):
@@ -561,24 +557,21 @@ class procedural extends Reference:
 					# generataes a tilemap
 					_set_autotile(x, y, tile_map)
 		if is_instance_valid(tile_map):
-			tile_map.update_dirty_quadrants()
+			tile_map.update_internals()
 
 
 	# Sets the scenes autotile programmatically
 	# Uses the Tilemap's set cell method & the x and y auto tile co-ordinates
 	static func _set_autotile(x : int, y : int, tile_map : TileMap) -> void :
 		if is_instance_valid(tile_map):
+			# Godot 4: autotiles became terrains. Place the first tile of the
+			# first TileSet source; set up terrains to get autotiling back.
 			tile_map.set_cell(
-				x,
-				y, 
-				tile_map.get_tileset().get_tiles_ids()[0], # Tile ID, the first one 
-				false, # Completeley ignore the next three arguments
-				false, 
-				false, 
-				tile_map.get_cell_autotile_coord(x, y ) # co-ordinate of the TileSet
+				0, # layer
+				Vector2i(x, y),
+				tile_map.tile_set.get_source_id(0), # first tile source
+				Vector2i.ZERO # atlas co-ordinate of the tile
 			)
-			
-			tile_map.update_bitmask_area(Vector2(x, y)) # so the engine knows where to configure the autotiling
 
 	static func clear(tile_map : TileMap):
 		if is_instance_valid(tile_map):
@@ -589,9 +582,8 @@ class procedural extends Reference:
 'Delete Files'
 func delete_local_file(path_to_file: String) -> void:
 	
-	if dir.file_exists(path_to_file):
-		dir.remove(path_to_file)
-		dir.queue_free()
+	if FileAccess.file_exists(path_to_file):
+		DirAccess.remove_absolute(path_to_file)
 	else:
 		push_error('File To Delete Doesnt Exist')
 		return
@@ -616,18 +608,15 @@ func calc_average(list: Array):
 	else : return
 
 func calc_rand_number()-> int:
-	var rando : int = rand_range(2000,10000)
+	var rando : int = int(randf_range(2000,10000))
 	return rando
 
 "File Checker"
 # Global file checking method for DIrectory path and file name/type
 # Copied from Wallet's Implementation
 func check_files(path_to_dir: String, path_to_file : String)-> bool:
-	var FileCheck1=File.new() # checks wallet mnemonic
-	var FileDirectory=Directory.new() #deletes all theon reset
-	if FileDirectory.dir_exists(path_to_dir):
-		#print ("File Exists: ",FileCheck1.file_exists(path_to_file)) # For debug purposes only
-		return FileCheck1.file_exists(path_to_file)
+	if DirAccess.dir_exists_absolute(path_to_dir):
+		return FileAccess.file_exists(path_to_file)
 	else: return false
 
 
@@ -636,7 +625,7 @@ func check_files(path_to_dir: String, path_to_file : String)-> bool:
 
 		# Updates the raycast to the Enemy"s Direction
 static func rotate_pointer(point_direction: Vector2, pointer : Node2D) -> void:
-	var temp =rad2deg(atan2(point_direction.x, point_direction.y))
+	var temp =rad_to_deg(atan2(point_direction.x, point_direction.y))
 	pointer.rotation_degrees = temp
 
 
@@ -654,7 +643,7 @@ func calc_2d_distance_approx(x : Vector2, y : Vector2) -> int:
 	distance_int = abs(distance_float)
 	return distance_int
 
-class UI extends Reference:
+class UI extends RefCounted:
 	"""
 	ALL UI Helper Nodes In A Single Class
 	"""
@@ -662,7 +651,7 @@ class UI extends Reference:
 	static func check_for_broken_links(nodes_array : Array) -> void:
 		for i in nodes_array:
 			if not is_instance_valid(i):
-				push_error(" Node Path Broken : " + str(i))
+				push_error(" Node Path3D Broken : " + str(i))
 				print_stack()
 	
 	'Upscale UI'
@@ -688,19 +677,19 @@ class Downloader extends Node:
 		var arg_bytes_loaded = {"name":"bytes_loaded","type":TYPE_INT}
 		var arg_bytes_total = {"name":"bytes_total","type":TYPE_INT}
 		add_user_signal("loading",[arg_bytes_loaded,arg_bytes_total])
-		var arg_result = {"name":"result","type":TYPE_RAW_ARRAY}
+		var arg_result = {"name":"result","type":TYPE_PACKED_BYTE_ARRAY}
 		add_user_signal("loaded",[arg_result])
 		pass
 		
 	func __get(domain : String ,url : String ,port: String,ssl : bool):
 		if(t.is_active()):
 			return
-		t.start(self,"_load",{"domain":domain,"url":url,"port":port,"ssl":ssl})
+		t.start(Callable(self, "_load").bind({"domain":domain,"url":url,"port":port,"ssl":ssl}))
 		 
 	func _load(params): # what params?
 		var err = 0
 		var http = HTTPClient.new()
-		err = http.connect(params.domain,params.port,params.ssl)
+		err = http.connect_to_host(params.domain, int(params.port), TLSOptions.client() if params.ssl else null)
 		 
 		while(http.get_status() == HTTPClient.STATUS_CONNECTING or http.get_status() == HTTPClient.STATUS_RESOLVING):
 			http.poll()
@@ -717,7 +706,7 @@ class Downloader extends Node:
 			http.poll()
 			OS.delay_msec(500)
 		 
-		var rb = PoolByteArray()
+		var rb = PackedByteArray()
 		if(http.has_response()):
 			headers = http.get_response_headers_as_dictionary()
 			while(http.get_status()==HTTPClient.STATUS_BODY):
@@ -750,6 +739,4 @@ class Downloader extends Node:
 func _exit_tree():
 	# Memory Management And removing script warnings
 	screenOrientation = 0
-	self.queue_free()
-	file = null
 	dir = null

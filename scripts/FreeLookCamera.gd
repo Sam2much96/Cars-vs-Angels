@@ -15,7 +15,7 @@
 # (2) Refactor to use Camera Shake fx to simulate player movement
 # (3) document code bace
 
-extends Camera
+extends Camera3D
 
 class_name FreeLookCamera 
 
@@ -23,7 +23,7 @@ class_name FreeLookCamera
 const SHIFT_MULTIPLIER = 2.5
 const ALT_MULTIPLIER = 1.0 / SHIFT_MULTIPLIER
 
-export(float, 0.0, 1.0) var sensitivity = 0.25
+@export_range(0.0, 1.0) var sensitivity: float = 0.25
 
 # Mouse state
 var _mouse_position = Vector2(0.0, 0.0)
@@ -68,7 +68,7 @@ func _input(event):
 	# mouse button
 	if event is InputEventMouseButton:
 		match event.button_index:
-			BUTTON_LEFT: # Only allows rotation if right click down
+			MOUSE_BUTTON_LEFT: # Only allows rotation if right click down
 				
 				# captures move input and Makes Mouse Invisible COnditionals
 				if event.pressed :
@@ -76,9 +76,9 @@ func _input(event):
 				else: 
 					Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-			BUTTON_WHEEL_UP: # Increases max velocity
+			MOUSE_BUTTON_WHEEL_UP: # Increases max velocity
 				_vel_multiplier = clamp(_vel_multiplier * 1.1, 0.2, 20)
-			BUTTON_WHEEL_DOWN: # Decereases max velocity
+			MOUSE_BUTTON_WHEEL_DOWN: # Decereases max velocity
 				_vel_multiplier = clamp(_vel_multiplier / 1.1, 0.2, 20)
 
 	# Receives key input
@@ -134,9 +134,9 @@ func _process(delta):
 func _update_movement(delta):
 	# Computes desired direction from key states
 	# uses an algorithm to convert input events to Vector3 co-ordinates
-	_direction = Vector3(_d as float - _a as float, # Left or Rigth
-						 _e as float - _q as float,
-						 _s as float - _w as float)
+	_direction = Vector3(float(_d) - float(_a), # Left or Rigth
+						 float(_e) - float(_q),
+						 float(_s) - float(_w))
 	
 	
 	# Debug Direciton
@@ -180,5 +180,5 @@ func _update_mouselook():
 		pitch = clamp(pitch, -90 - _total_pitch, 90 - _total_pitch)
 		_total_pitch += pitch
 	
-		rotate_y(deg2rad(-yaw))
-		rotate_object_local(Vector3(1,0,0), deg2rad(-pitch))
+		rotate_y(deg_to_rad(-yaw))
+		rotate_object_local(Vector3(1,0,0), deg_to_rad(-pitch))

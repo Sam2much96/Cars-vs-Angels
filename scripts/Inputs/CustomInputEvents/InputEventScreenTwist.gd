@@ -31,6 +31,7 @@ func _init(dict):
 		relative = (relative / dict.size())
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventScreenTwist : position=" + str(position) + ", relative=" + str(relative) + ", speed=" + str(speed)
 

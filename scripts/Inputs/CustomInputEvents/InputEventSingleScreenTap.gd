@@ -18,5 +18,6 @@ func _init(e):
 	position = e.position
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventSingleScreenTap : position=" + str(position)

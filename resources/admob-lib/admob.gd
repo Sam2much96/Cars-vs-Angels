@@ -1,6 +1,7 @@
+@icon("res://resources/admob-lib/icon.png")
 extends Node
 
-class_name AdMob, "res://resources/admob-lib/icon.png"
+class_name AdMob
 
 
 # signals
@@ -31,21 +32,21 @@ signal consent_app_can_request_ad(consent_status)
 
 
 # properties
-export var is_real:bool setget is_real_set
-export var banner_on_top:bool = false
+@export var is_real:bool: set = is_real_set
+@export var banner_on_top:bool = false
 # SMART_BANNER is deprecated
-export(String, "ADAPTIVE_BANNER", "SMART_BANNER", "BANNER", "LARGE_BANNER", "MEDIUM_RECTANGLE", "FULL_BANNER", "LEADERBOARD") var banner_size = "ADAPTIVE_BANNER"
-export var banner_id:String = "ca-app-pub-3900377589557710/5127703243"
-export var interstitial_id:String
-export var rewarded_id:String
-export var rewarded_interstitial_id:String
-export var child_directed:bool = false setget child_directed_set
-export var is_personalized:bool = true setget is_personalized_set
-export(String, "G", "PG", "T", "MA") var max_ad_content_rate = "G" setget max_ad_content_rate_set
+@export_enum("ADAPTIVE_BANNER", "SMART_BANNER", "BANNER", "LARGE_BANNER", "MEDIUM_RECTANGLE", "FULL_BANNER", "LEADERBOARD") var banner_size: String = "ADAPTIVE_BANNER"
+@export var banner_id:String = "ca-app-pub-3900377589557710/5127703243"
+@export var interstitial_id:String
+@export var rewarded_id:String
+@export var rewarded_interstitial_id:String
+@export var child_directed:bool = false: set = child_directed_set
+@export var is_personalized:bool = true: set = is_personalized_set
+@export_enum("G", "PG", "T", "MA") var max_ad_content_rate: String = "G": set = max_ad_content_rate_set
 
 # Testing consent flag
-export var ads_using_consent:bool setget ads_using_consent
-export var testing_consent:bool setget testing_consent_set
+@export var ads_using_consent:bool: set = ads_using_consent_set
+@export var testing_consent:bool: set = testing_consent_set
 
 
 # "private" properties
@@ -68,7 +69,7 @@ func is_real_set(new_val) -> void:
 func testing_consent_set(new_val) -> void:
 	testing_consent = new_val
 
-func ads_using_consent(new_val) -> void:
+func ads_using_consent_set(new_val) -> void:
 	ads_using_consent = new_val
 
 func child_directed_set(new_val) -> void:
@@ -98,7 +99,7 @@ func init() -> bool:
 		_admob_singleton = Engine.get_singleton("GodotAdMob")
 
 		# check if one signal is already connected
-		if not _admob_singleton.is_connected("on_admob_ad_loaded", self, "_on_admob_ad_loaded"):
+		if not _admob_singleton.is_connected("on_admob_ad_loaded", Callable(self, "_on_admob_ad_loaded")):
 			connect_signals()
 
 		_admob_singleton.initWithContentRating(
@@ -112,30 +113,30 @@ func init() -> bool:
 
 # connect the AdMob Java signals
 func connect_signals() -> void:
-	_admob_singleton.connect("on_admob_ad_loaded", self, "_on_admob_ad_loaded")
-	_admob_singleton.connect("on_admob_banner_failed_to_load", self, "_on_admob_banner_failed_to_load")
-	_admob_singleton.connect("on_interstitial_failed_to_load", self, "_on_interstitial_failed_to_load")
-	_admob_singleton.connect("on_interstitial_opened", self, "_on_interstitial_opened")
-	_admob_singleton.connect("on_interstitial_loaded", self, "_on_interstitial_loaded")
-	_admob_singleton.connect("on_interstitial_close", self, "_on_interstitial_close")
-	_admob_singleton.connect("on_interstitial_clicked", self, "_on_interstitial_clicked")
-	_admob_singleton.connect("on_interstitial_impression", self, "_on_interstitial_impression")
-	_admob_singleton.connect("on_rewarded_video_ad_loaded", self, "_on_rewarded_video_ad_loaded")
-	_admob_singleton.connect("on_rewarded_video_ad_opened", self, "_on_rewarded_video_ad_opened")
-	_admob_singleton.connect("on_rewarded_video_ad_closed", self, "_on_rewarded_video_ad_closed")
-	_admob_singleton.connect("on_rewarded_video_ad_failed_to_load", self, "_on_rewarded_video_ad_failed_to_load")
-	_admob_singleton.connect("on_rewarded_interstitial_ad_loaded", self, "_on_rewarded_interstitial_ad_loaded")
-	_admob_singleton.connect("on_rewarded_interstitial_ad_opened", self, "_on_rewarded_interstitial_ad_opened")
-	_admob_singleton.connect("on_rewarded_interstitial_ad_closed", self, "_on_rewarded_interstitial_ad_closed")
-	_admob_singleton.connect("on_rewarded_interstitial_ad_failed_to_load", self, "_on_rewarded_interstitial_ad_failed_to_load")
-	_admob_singleton.connect("on_rewarded_interstitial_ad_failed_to_show", self, "_on_rewarded_interstitial_ad_failed_to_show")
-	_admob_singleton.connect("on_rewarded", self, "_on_rewarded")
-	_admob_singleton.connect("on_rewarded_clicked", self, "_on_rewarded_clicked")
-	_admob_singleton.connect("on_rewarded_impression", self, "_on_rewarded_impression")
+	_admob_singleton.connect("on_admob_ad_loaded", Callable(self, "_on_admob_ad_loaded"))
+	_admob_singleton.connect("on_admob_banner_failed_to_load", Callable(self, "_on_admob_banner_failed_to_load"))
+	_admob_singleton.connect("on_interstitial_failed_to_load", Callable(self, "_on_interstitial_failed_to_load"))
+	_admob_singleton.connect("on_interstitial_opened", Callable(self, "_on_interstitial_opened"))
+	_admob_singleton.connect("on_interstitial_loaded", Callable(self, "_on_interstitial_loaded"))
+	_admob_singleton.connect("on_interstitial_close", Callable(self, "_on_interstitial_close"))
+	_admob_singleton.connect("on_interstitial_clicked", Callable(self, "_on_interstitial_clicked"))
+	_admob_singleton.connect("on_interstitial_impression", Callable(self, "_on_interstitial_impression"))
+	_admob_singleton.connect("on_rewarded_video_ad_loaded", Callable(self, "_on_rewarded_video_ad_loaded"))
+	_admob_singleton.connect("on_rewarded_video_ad_opened", Callable(self, "_on_rewarded_video_ad_opened"))
+	_admob_singleton.connect("on_rewarded_video_ad_closed", Callable(self, "_on_rewarded_video_ad_closed"))
+	_admob_singleton.connect("on_rewarded_video_ad_failed_to_load", Callable(self, "_on_rewarded_video_ad_failed_to_load"))
+	_admob_singleton.connect("on_rewarded_interstitial_ad_loaded", Callable(self, "_on_rewarded_interstitial_ad_loaded"))
+	_admob_singleton.connect("on_rewarded_interstitial_ad_opened", Callable(self, "_on_rewarded_interstitial_ad_opened"))
+	_admob_singleton.connect("on_rewarded_interstitial_ad_closed", Callable(self, "_on_rewarded_interstitial_ad_closed"))
+	_admob_singleton.connect("on_rewarded_interstitial_ad_failed_to_load", Callable(self, "_on_rewarded_interstitial_ad_failed_to_load"))
+	_admob_singleton.connect("on_rewarded_interstitial_ad_failed_to_show", Callable(self, "_on_rewarded_interstitial_ad_failed_to_show"))
+	_admob_singleton.connect("on_rewarded", Callable(self, "_on_rewarded"))
+	_admob_singleton.connect("on_rewarded_clicked", Callable(self, "_on_rewarded_clicked"))
+	_admob_singleton.connect("on_rewarded_impression", Callable(self, "_on_rewarded_impression"))
 
-	_admob_singleton.connect("on_consent_info_update_success", self, "_on_consent_info_update_success")
-	_admob_singleton.connect("on_consent_info_update_failure", self, "_on_consent_info_update_failure")
-	_admob_singleton.connect("on_app_can_request_ads", self, "_on_app_can_request_ads")
+	_admob_singleton.connect("on_consent_info_update_success", Callable(self, "_on_consent_info_update_success"))
+	_admob_singleton.connect("on_consent_info_update_failure", Callable(self, "_on_consent_info_update_failure"))
+	_admob_singleton.connect("on_app_can_request_ads", Callable(self, "_on_app_can_request_ads"))
 
 # load
 

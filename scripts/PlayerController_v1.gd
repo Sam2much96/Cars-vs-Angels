@@ -21,18 +21,18 @@
 #(1) movement uses global positin instead of local positin for movement logic
 
 
-extends KinematicBody
+extends CharacterBody3D
 
 
 
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")#Vector3.DOWN * 20  # strength of gravity
-export (float) var speed = 10.0  # movement speed
-export (float) var jump_velocity = 15.0  # jump strength
-export (float) var acceleration = 10.0
-export (float) var friction = 5.0
-export (float) var air_friction = 0.5
-export (float) var air_acceleration = 1.0
+@export var speed: float = 10.0  # movement speed
+@export var jump_velocity: float = 15.0  # jump strength
+@export var acceleration: float = 10.0
+@export var friction: float = 5.0
+@export var air_friction: float = 0.5
+@export var air_acceleration: float = 1.0
 var sensitivity = 0.2
 var min_angle = -80
 var max_angle = 90
@@ -40,10 +40,9 @@ var max_angle = 90
 
 var look_rot = Vector3.ZERO
 var move_dir = Vector3.ZERO
-var velocity = Vector3.ZERO
 var jump = false
-onready var head = self
-onready var anim = $AnimationTree/AnimationPlayer
+@onready var head = self
+@onready var anim = $AnimationTree/AnimationPlayer
 
 # player states
 enum {IDLE,WALKING,RUNNING, ATTACK, ENTER_VEHICLE, EXIT_VEHICLE, DRIVING, SWIMMING}
@@ -133,7 +132,8 @@ func _physics_process(delta):
 			velocity.x = lerp(velocity.x, move_dir.x * speed, acceleration * delta)
 			velocity.z = lerp(velocity.z, move_dir.z * speed, acceleration * delta)
 			
-			velocity = move_and_slide(velocity, Vector3.UP)
+			up_direction = Vector3.UP
+			move_and_slide()
 			
 			
 		RUNNING:

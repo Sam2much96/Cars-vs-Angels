@@ -19,5 +19,6 @@ func _init(e):
 	pressed = e.pressed
 
 
+@warning_ignore("native_method_override")
 func as_text():
 	return "InputEventSingleScreenTouch : position=" + str(position) + ", pressed=" + str(pressed)

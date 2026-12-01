@@ -2,10 +2,10 @@ extends Node
 
 # Follows the Player Objects  + An Offset
 
-export (NodePath) var player_path
-export (Vector3) var offset = Vector3()
+@export var player_path: NodePath
+@export var offset: Vector3 = Vector3()
 
-onready var player = null
+@onready var player = null
 
 func _ready():
 	if player_path != null:

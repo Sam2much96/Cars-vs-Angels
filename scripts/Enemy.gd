@@ -1,8 +1,8 @@
 extends Node
 
 # Exported variables so you can set them in the Godot editor
-export (PackedScene) var rock
-export (PackedScene) var gems
+@export var rock: PackedScene
+@export var gems: PackedScene
 
 var player_obj = null
 
@@ -26,7 +26,7 @@ func _ready():
 	player_obj = get_node_or_null("/root/PathToYourPlayer") # <- Change this path to the correct one!
 	
 	if player_obj == null:
-		player_obj = get_tree().get_root().find_node("Player", true, false)
+		player_obj = get_tree().get_root().find_child("Player", true, false)
 
 	# Start timers for spawning rocks and gems
 	var rock_timer = Timer.new()
@@ -34,14 +34,14 @@ func _ready():
 	rock_timer.one_shot = false
 	add_child(rock_timer)
 	rock_timer.start(start_delay)
-	rock_timer.connect("timeout", self, "_on_throw_rocks")
+	rock_timer.connect("timeout", Callable(self, "_on_throw_rocks"))
 
 	var gems_timer = Timer.new()
 	gems_timer.wait_time = spawn_interval_2
 	gems_timer.one_shot = false
 	add_child(gems_timer)
 	gems_timer.start(start_delay_2)
-	gems_timer.connect("timeout", self, "_on_throw_gems")
+	gems_timer.connect("timeout", Callable(self, "_on_throw_gems"))
 
 
 func _process(delta):
@@ -52,12 +52,12 @@ func _process(delta):
 
 func _on_throw_rocks():
 	if rock and player_obj:
-		var instance = rock.instance()
+		var instance = rock.instantiate()
 		instance.global_transform.origin = player_position_above()
 		add_child(instance)
 		
 		if instance.has_method("apply_impulse"):
-			instance.apply_impulse(Vector3.ZERO, random_force())
+			instance.apply_impulse(random_force(), Vector3.ZERO)
 
 		if instance.has_method("apply_torque_impulse"):
 			instance.apply_torque_impulse(Vector3(
@@ -68,7 +68,7 @@ func _on_throw_rocks():
 
 func _on_throw_gems():
 	if gems and player_obj:
-		var instance = gems.instance()
+		var instance = gems.instantiate()
 		instance.global_transform.origin = player_position_above()
 		add_child(instance)
 
@@ -83,7 +83,7 @@ func player_position_in_front():
 	return spawn_pos
 
 func random_force():
-	return Vector3.DOWN * rand_range(min_speed, max_speed)
+	return Vector3.DOWN * randf_range(min_speed, max_speed)
 
 func random_torque():
-	return rand_range(-max_torque, max_torque)
+	return randf_range(-max_torque, max_torque)

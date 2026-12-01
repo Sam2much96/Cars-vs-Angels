@@ -8,7 +8,7 @@ extends WorldEnvironment
 var WeatherAnim : Array = ["DAY", "NIGHT", "RAIN"]
 
 #world scene manager
-onready var WeatherManager : AnimationPlayer = $AnimationPlayer
+@onready var WeatherManager : AnimationPlayer = $AnimationPlayer
 
 #get time data from the game hud
 

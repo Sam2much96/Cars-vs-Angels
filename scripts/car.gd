@@ -28,7 +28,7 @@
 # *************************************************
 
 
-extends VehicleBody
+extends VehicleBody3D
 
 
 class_name CarClass
@@ -39,15 +39,15 @@ class_name CarClass
 var carParticle # Car particles
 
 # Car Variable
-export (float) var speed : float = 80.0
-export (float) var turnSpeed : float =50.0
-export (float) var timeLeft :float =30.0
-export (bool) var isDriving : bool
-export (bool) var FallingBelowMap : bool = false
+@export var speed: float = 80.0
+@export var turnSpeed: float =50.0
+@export var timeLeft: float =30.0
+@export var isDriving: bool
+@export var FallingBelowMap: bool = false
 
 # Maximum Vehicle Values
-export (int) var max_rpm : int = 500
-export (int) var max_torque : int = 200  
+@export var max_rpm: int = 500
+@export var max_torque: int = 200  
 
 
 #enum {MOVE_FORWARD, REVERSE, STEER_LEFT, STEER_RIGHT}
@@ -62,14 +62,14 @@ var state = DRIVING
 
 
 # car object pointers 
-onready var backwheel1 : VehicleWheel =$backwheel1
-onready var backwheel2 : VehicleWheel = $backwheel2
+@onready var backwheel1 : VehicleWheel3D =$backwheel1
+@onready var backwheel2 : VehicleWheel3D = $backwheel2
 
 # car audio 3d
-onready var carAudio : AudioStreamPlayer3D = $AudioStreamPlayer3D # buggy
+@onready var carAudio : AudioStreamPlayer3D = $AudioStreamPlayer3D # buggy
 
 # car camera
-onready var carCamera : Camera = $Camera
+@onready var carCamera : Camera3D = $Camera3D
 
 # car navigation
 var acceleration : int
@@ -138,7 +138,7 @@ func _physics_process(delta):
 
 			# Lift slightly to prevent falling
 			var hover_force = Vector3.UP * 20.0
-			add_central_force(hover_force)
+			apply_central_force(hover_force)
 
 			# Move left/right
 			#var lateral_force = transform.basis.x * horizontal_input * 50.0  # tweak strength
@@ -146,7 +146,7 @@ func _physics_process(delta):
 
 			# Optional: forward/backward
 			var forward_force = transform.basis.z * -vertical_input * 50.0
-			add_central_force(forward_force)
+			apply_central_force(forward_force)
 
 
 
@@ -166,7 +166,7 @@ func isFallingBelowMap() -> bool:
 
 # Update The Score When Colliding with Gem Object
 func UpdateScore(scoreToAdd : int) -> void:
-	print_debug(""% [scoreToAdd] )
+	print_debug("score: %s" % [scoreToAdd])
 
 
 # testing player interract with vehicle body

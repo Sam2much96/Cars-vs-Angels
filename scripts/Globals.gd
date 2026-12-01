@@ -31,10 +31,10 @@ extends Node
 class_name GlobalsVar
 
 
-onready var curr_scene : String = ""
-onready var os: String = OS.get_name()
-onready var kill_count : int = 0 #update to load from savefile
-onready var death_count : int = 0 # also update and save to savefile
+@onready var curr_scene : String = ""
+@onready var os: String = OS.get_name()
+@onready var kill_count : int = 0 #update to load from savefile
+@onready var death_count : int = 0 # also update and save to savefile
 
 # 
 var players : Array = [] # All Players
@@ -89,7 +89,7 @@ var algos : int  #=  Wallet.Wallet.load_account_info(false, Wallet.token_write_p
 var suds : int 
 
 "Device Variables"
-onready var user_data_dir : String =OS.get_user_data_dir()
+@onready var user_data_dir : String =OS.get_user_data_dir()
 
 "safe Pointers to Global Singletons"
 #onready var safe_GameHud = get_node("/root/GameHud/TouchInterface")
@@ -98,7 +98,7 @@ onready var user_data_dir : String =OS.get_user_data_dir()
 "Screen Orientation"
 # for upscaling and downscaling UI
 # temporarily disabling Nov 6, 2025 update
-onready var screenOrientation : int #= safe_GameHud.Screen.Orientation() 
+@onready var screenOrientation : int #= safe_GameHud.Screen.Orientation() 
 var viewport_size : Vector2
 var center_of_viewport : Vector2 
 
@@ -135,7 +135,7 @@ func _ready():
 	address = ""
 	
 	#Set White Background
-	VisualServer.set_default_clear_color(ColorN("white")) 
+	RenderingServer.set_default_clear_color(Color.WHITE) 
 	
 	
 
