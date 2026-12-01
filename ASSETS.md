@@ -27,7 +27,7 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | Files | What is known |
 |---|---|
 | `features/level/*.glb` (the city used by the game) and `scenes/citymap.tscn` (the old, unused map): lower Manhattan buildings, roads and water | The README credits Mapbox. Map data from OpenStreetMap is ODbL (share-alike) and Mapbox data has its own terms — **source and license to confirm**. |
-| `scenes/Dodge_Charger.tscn`, `resources/car-textures/*.webp`, `models/Dodge_Charger_002.png` | Car model and textures — source unknown. |
+| `features/vehicle/dodge_charger.tscn`, `resources/car-textures/*.webp`, `models/Dodge_Charger_002.png` | Car model and textures — source unknown. |
 | `music/songs/Seabase X - No Waves.ogg`, `music/songs/beaach sex chike san.ogg` | The README mentions "our downloaded music pack" — source unknown. |
 | `music/sfx/car-acceleration-inside-car.ogg` | Source unknown. |
 | `features/player/footsteps.ogg` (the web repo's `walking.ogg`) | Source unknown. |
@@ -38,3 +38,19 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | `features/title/car_art.png` (the web repo's `car_art_transparent.png`) | Source unknown. |
 | `features/rain/rain_loop.ogg` (the web repo's `rain_loop.ogg`, re-encoded from Opus to Vorbis) | Source unknown. |
 | `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |
+
+## Not brought over from the web version
+
+These files in [Cars-vs-Angels-web](https://github.com/Sam2much96/Cars-vs-Angels-web)'s
+`public/` folder are deliberately not in this project:
+
+| Web file | Why | Used instead |
+|---|---|---|
+| `yekm_gta_sa.ogg` | Tagged "San Andreas Theme": a cover of the GTA San Andreas theme. Music copied from another game may not ship with this one. | `features/missions/jingle.gd` synthesises an original fanfare. |
+| `Female_Nude_Rigged.glb` | An unclothed female body, used as the civilians a mission asks the player to kill. | The clothed player character with varied outfits and skins. |
+| `gem.glb` (`SM_Icon_Gem_01`), `rock_boulder.glb` (`SM_Rock_Boulder_01`) | Their names follow Synty's POLYGON packs, which are paid assets; when unsure, leave it out. | A gem mesh built in code; the web game places no rocks. |
+| `Dodge_Charger.glb`, `Material*.webp` | The same car the Godot project already has (with the same textures). | `features/vehicle/dodge_charger.tscn`. |
+| `Angel.glb` | A placeholder cube used only by an unused backup script (`EnemyBak.ts`). | `features/angels/angel.glb`. |
+| `afro_diffuse.webp`, `bob02_diffuse.png`, `brown_eye.png`, `green_eye.png`, `eyebrow001.png`, `eyelashes01.png`, `male_casualsuit01_diffuse.png`, `middleage_darkskinned_female_diffuse.webp`, `shoes03_diffuse.png` | Loose copies of textures already inside the player model, or unused. | — |
+| `vite.svg`, `favicon.png`, `google_play_thumbnail_512x384px.jpg` | Web page and store-listing images, not game assets. | — |
+

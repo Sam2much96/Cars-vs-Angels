@@ -56,6 +56,23 @@ README describing it and the web code it was ported from.
 On touch screens: the left half of the screen is a movement joystick, the right half a
 camera joystick, with FPS / Enter / Fly / Land buttons in the bottom-right corner.
 
+## Porting notes
+
+- **Everything in the web game is here**, feature by feature, with the differences noted in
+  each feature's README. The main ones: the player walks at 8 m/s rather than 80; the ragdoll
+  uses pin joints; civilians use the clothed player character; flight turns off gravity for
+  the car only; the game pauses while the menu is open; reaching 0 health ends in WASTED.
+- **Assets left out** — a GTA San Andreas theme cover, an unclothed civilian model and two
+  models named like paid Synty assets — are listed with their replacements at the end of
+  [ASSETS.md](ASSETS.md).
+- **Not ported because the web version has nothing there yet:** the dialogue box
+  (`Dialogue.ts` is empty), the Ink story (`story.ink` is a sample nothing loads), rock
+  spawning (`rockSpawner.ts` is empty) and the music playlist (its one track,
+  `yekm_gta_sa_2.mp3`, is not in the web repo); the Godot port's own music player
+  (`scenes/Music.tscn`) keeps playing its songs.
+- The old Godot 3 map `scenes/citymap.tscn` and player `models/player/player_2.tscn` are left
+  in the project but unused.
+
 ## Building
 
 - **Play in the editor:** open the folder in Godot 4.7 and press Play.
