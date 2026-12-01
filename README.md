@@ -37,6 +37,7 @@ README describing it and the web code it was ported from.
 | Voice lines with text-to-speech | [features/voice](features/voice/README.md) | `src/Dialogue/VoiceActor.ts` |
 | Inventory: item store, saved with the game | [features/inventory](features/inventory/README.md) | `src/UI/Inventory/Inventory.ts` |
 | Ads and audio focus: mute during ads and in the background | [features/ads](features/ads/README.md) | `game.ts`, `index.html` |
+| Performance settings for desktop and mobile | [features/performance](features/performance/README.md) | `game.ts`, `src/core/scene.ts` |
 
 ## Controls
 
