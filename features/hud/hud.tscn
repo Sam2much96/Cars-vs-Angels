@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scripts/TouchInput.gd" id="1"]
 [ext_resource type="Theme" path="res://themes/gta_style_theme.theme" id="2"]
-[ext_resource type="Script" path="res://scripts/GameHUDv2.gd" id="4"]
+[ext_resource type="Script" path="res://features/hud/hud.gd" id="4"]
 
 [node name="GameHUD" type="CanvasLayer" unique_id=263737226]
 script = ExtResource("4")
@@ -18,28 +18,42 @@ script = ExtResource("1")
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -148.0
-offset_top = 24.0
-offset_right = -12.0
-offset_bottom = 104.0
-alignment = 1
+offset_left = -330.0
+offset_top = 10.0
+offset_right = -10.0
+offset_bottom = 160.0
+grow_horizontal = 0
+theme_override_constants/separation = -6
 
 [node name="time" type="Label" parent="TopLeft" unique_id=1329616343]
 layout_mode = 2
 theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.960784, 0.94902, 0.196078, 1)
 text = "09:08"
+theme_override_colors/font_color = Color(0.913725, 0.760784, 0.145098, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 2
 
 [node name="cash2" type="Label" parent="TopLeft" unique_id=1785960125]
 layout_mode = 2
 theme = ExtResource("2")
 text = "$10000000"
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 2
 
 [node name="health" type="Label" parent="TopLeft" unique_id=1879910091]
 layout_mode = 2
 theme = ExtResource("2")
-theme_override_colors/font_color = Color(1, 0, 0, 1)
 text = "100"
+theme_override_colors/font_color = Color(0.780392, 0.0117647, 0.0117647, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 12
+theme_override_font_sizes/font_size = 38
+horizontal_alignment = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="." unique_id=1586631613]
 visible = false

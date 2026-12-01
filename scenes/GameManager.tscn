@@ -1,7 +1,7 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scripts/GameManager.gd" id="1"]
-[ext_resource type="PackedScene" path="res://scenes/GameHUD.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://features/hud/hud.tscn" id="2"]
 
 [node name="GameManager" type="Node" unique_id=935783194]
 script = ExtResource("1")
