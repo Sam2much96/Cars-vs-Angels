@@ -34,6 +34,7 @@ README describing it and the web code it was ported from.
 | Pause menu: save, load, FPS counter, physics debug | [features/pause_menu](features/pause_menu/README.md) | `src/UI/PauseMenu.tsx`, `game.ts` |
 | Game over: WASTED, death camera, respawn | [features/game_over](features/game_over/README.md) | `game.ts` `triggerGameOver`, `src/UI/GameOver.tsx` |
 | Touch controls: floating joysticks, action buttons | [features/touch_controls](features/touch_controls/README.md) | `src/UI/Inputs/`, `src/UI/UI.tsx` |
+| Voice lines with text-to-speech | [features/voice](features/voice/README.md) | `src/Dialogue/VoiceActor.ts` |
 
 ## Controls
 

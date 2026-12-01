@@ -16,6 +16,10 @@ config/features=PackedStringArray("4.7")
 boot_splash/image="res://models/Dodge_Charger_002.png"
 config/icon="res://icon.png"
 
+[audio]
+
+general/text_to_speech=true
+
 [autoload]
 
 Game="*res://features/core/game.gd"
