@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b1r6m16h81lic"
+path="res://.godot/imported/Seabase X - No Waves.ogg-aefa789ed00cdc4f95e958b10720e536.oggvorbisstr"
+
+[deps]
+
+source_file="res://music/songs/Seabase X - No Waves.ogg"
+dest_files=["res://.godot/imported/Seabase X - No Waves.ogg-aefa789ed00cdc4f95e958b10720e536.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -1,0 +1,132 @@
+<!doctype html>
+<!-- The Godot web editor with this commit's project already loaded (gamerl v2's editor target, .gamerl/editor.sh). It downloads project.tar.gz, the project with its .godot/imported cache, writes every file into the tab's memory and starts the editor on it; nothing is saved anywhere but the tab, so a reload starts from the commit again. The editor's own files (godot.editor.js, .wasm, worklets) sit beside this page, from the Godot release the environment installs. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godot editor</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #202531; color: #e0e0e0; font: 14px/1.4 system-ui, sans-serif; overflow: hidden; }
+  canvas { display: block; position: absolute; inset: 0; width: 100%; height: 100%; outline: none; }
+  #game-layer { position: absolute; inset: 0; display: none; background: #000; }
+  #game-close { position: absolute; top: 8px; right: 8px; z-index: 2; padding: 4px 10px; border: 1px solid #fff4; border-radius: 4px; background: #000a; color: #fff; font: inherit; cursor: pointer; }
+  #status { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; background: #202531; z-index: 3; text-align: center; padding: 16px; }
+  #bar { width: min(420px, 80vw); height: 6px; border-radius: 3px; background: #ffffff1a; overflow: hidden; }
+  #bar > i { display: block; height: 100%; width: 0; background: #478cbf; }
+  #note { max-width: 560px; color: #ffffffa0; font-size: 12px; }
+  #error { color: #ec6d6d; white-space: pre-wrap; max-width: 640px; }
+</style>
+</head>
+<body>
+<canvas id="editor-canvas" tabindex="1"></canvas>
+<div id="game-layer"><button id="game-close" type="button">Close the game</button><canvas id="game-canvas" tabindex="2"></canvas></div>
+<div id="status">
+  <div id="what">Loading the project…</div>
+  <div id="bar"><i></i></div>
+  <div id="note">Everything happens in this tab: changes are not saved anywhere, and reloading starts from the commit again.</div>
+  <div id="error"></div>
+</div>
+<script src="godot.editor.js"></script>
+<script>
+(async () => {
+  const PROJECT = '/home/web_user/project';
+  const what = document.getElementById('what');
+  const bar = document.querySelector('#bar > i');
+  const fail = (e) => { console.error(e); document.getElementById('error').textContent = String(e && e.message || e); };
+  const progress = (x) => { bar.style.width = `${Math.round(Math.max(0, Math.min(1, x)) * 100)}%`; };
+
+  if (!window.crossOriginIsolated) return fail('The page is not cross-origin isolated, which the editor needs. Open it from the platform\'s link.');
+  if (!Engine.isWebGLAvailable()) return fail('WebGL is not available in this browser.');
+
+  // The canvases fill the window at its real pixel size; the engine does not resize them (canvasResizePolicy 0).
+  const fit = (c) => { const r = window.devicePixelRatio || 1; c.width = Math.round(innerWidth * r); c.height = Math.round(innerHeight * r); };
+  let editorCanvas = document.getElementById('editor-canvas');
+  let gameCanvas = document.getElementById('game-canvas');
+  const fitAll = () => { fit(editorCanvas); fit(gameCanvas); };
+  addEventListener('resize', fitAll);
+  fitAll();
+  const replaceCanvas = (from) => { const out = document.createElement('canvas'); out.id = from.id; out.tabIndex = from.tabIndex; from.replaceWith(out); fit(out); return out; };
+
+  // The project, as a gzipped tar: read it as it downloads.
+  let files;
+  try {
+    const res = await fetch('project.tar.gz');
+    if (!res.ok) throw new Error(`project.tar.gz: ${res.status}`);
+    const total = Number(res.headers.get('content-length')) || 0;
+    let got = 0;
+    const counted = res.body.pipeThrough(new TransformStream({ transform(chunk, ctl) { got += chunk.length; if (total) progress(got / total); what.textContent = `Loading the project… ${(got / 1048576).toFixed(0)} MB`; ctl.enqueue(chunk); } }));
+    let bytes = new Uint8Array(await new Response(counted).arrayBuffer());
+    // The platform serves a .gz as what it holds (Content-Encoding: gzip), so the browser has usually unpacked it already; a server that does not leaves the gzip to unpack here.
+    if (bytes[0] === 0x1f && bytes[1] === 0x8b) bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    files = untar(bytes);
+  } catch (e) { return fail(e); }
+
+  // Running the game from the editor's Play button starts a second engine over the editor, as Godot's own editor page does.
+  let game = null;
+  const layer = document.getElementById('game-layer');
+  const closeGame = () => { if (game) game.requestQuit(); };
+  document.getElementById('game-close').onclick = closeGame;
+  const gameConfig = { persistentPaths: [], unloadAfterInit: false, canvasResizePolicy: 1, onExit: () => { gameCanvas = replaceCanvas(gameCanvas); layer.style.display = 'none'; game = null; editorCanvas.focus(); } };
+  const execute = (args) => {
+    const isEditor = args.includes('--editor') || args.includes('-e') || args.includes('--project-manager');
+    if (isEditor) return console.warn('Restarting the editor is not supported here; reload the page.');
+    if (game) return console.error('A game is already running. Close it first.');
+    layer.style.display = 'block';
+    game = new Engine({ ...gameConfig, canvas: gameCanvas });
+    game.init().then(() => requestAnimationFrame(() => game.start({ args, canvas: gameCanvas }).then(() => gameCanvas.focus())));
+  };
+
+  // The editor needs at least 12 threads: 6 for itself and the rest for Godot's pool.
+  const concurrency = Math.min(Math.max(navigator.hardwareConcurrency || 1, 12), 24);
+  const editor = new Engine({
+    unloadAfterInit: false,
+    canvas: editorCanvas,
+    canvasResizePolicy: 0,
+    persistentPaths: [],
+    emscriptenPoolSize: concurrency,
+    godotPoolSize: Math.floor(concurrency / 3),
+    onExecute: execute,
+    onExit: () => { what.textContent = 'The editor closed. Reload the page to open the commit again.'; document.getElementById('status').style.display = 'flex'; },
+    onProgress: (current, totalBytes) => { if (totalBytes > 0) { progress(current / totalBytes); what.textContent = 'Loading the editor…'; } },
+  });
+  try {
+    what.textContent = 'Loading the editor…';
+    progress(0);
+    await editor.init('godot.editor');
+    what.textContent = `Writing ${files.length} files…`;
+    for (const f of files) editor.copyToFS(`${PROJECT}/${f.path}`, f.data);
+    document.getElementById('status').style.display = 'none';
+    await editor.start({ args: ['--path', PROJECT, '--editor', '--single-window'], canvas: editorCanvas });
+    editorCanvas.focus();
+  } catch (e) { document.getElementById('status').style.display = 'flex'; fail(e); }
+
+  // A tar's regular files, with GNU long names ('L') and pax paths ('x') as GNU tar and bsdtar write them.
+  function untar(buf) {
+    const out = [];
+    const text = (a, b) => { let s = ''; for (let i = a; i < b && buf[i]; i++) s += String.fromCharCode(buf[i]); return s; };
+    const utf8 = (a, b) => new TextDecoder().decode(buf.subarray(a, b)).replace(/\0.*$/s, '');
+    let pos = 0, longName = null, paxPath = null;
+    while (pos + 512 <= buf.length) {
+      if (buf[pos] === 0) break;
+      const size = parseInt(text(pos + 124, pos + 136).trim() || '0', 8);
+      const type = String.fromCharCode(buf[pos + 156] || 48);
+      const prefix = text(pos + 257, pos + 263) === 'ustar' ? utf8(pos + 345, pos + 500) : '';
+      let name = utf8(pos, pos + 100);
+      if (prefix) name = `${prefix}/${name}`;
+      const start = pos + 512;
+      if (type === 'L') longName = utf8(start, start + size);
+      else if (type === 'x') { const m = new TextDecoder().decode(buf.subarray(start, start + size)).match(/\d+ path=([^\n]*)\n/); paxPath = m ? m[1] : null; }
+      else {
+        name = (paxPath || longName || name).replace(/^\.\//, '');
+        if ((type === '0' || type === '\0') && name && !name.split('/').includes('..')) out.push({ path: name, data: buf.slice(start, start + size) });
+        longName = null; paxPath = null;
+      }
+      pos = start + Math.ceil(size / 512) * 512;
+    }
+    return out;
+  }
+})();
+</script>
+</body>
+</html>

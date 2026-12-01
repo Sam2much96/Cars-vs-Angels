@@ -1,0 +1,14 @@
+# A Godot 4 game's gamerl.toml: put it, environment/, .gamerl/ and export_presets.cfg (with a preset named "Web") at the root of the project.
+[environment]
+context = "environment"
+
+# Built for main and every run: the exported web game people play.
+[targets.game]
+script = ".gamerl/game.sh"
+timeout_minutes = 30
+
+# Built the first time someone opens it: the Godot web editor with the commit's project loaded in the browser tab.
+[targets.editor]
+script = ".gamerl/editor.sh"
+on_demand = true
+timeout_minutes = 30

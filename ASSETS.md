@@ -1,0 +1,29 @@
+# Assets
+
+Every asset in this game that was not made for it, with where it came from and its license.
+The engine's own built-in resources are not listed.
+
+## Third-party assets
+
+| Asset | Files | Source | License |
+|---|---|---|---|
+| Kenney Future font | `resources/Font/kenvector_future.ttf`, `resources/Font/kenvector_future_thin.ttf` | Kenney, UI Pack: https://kenney.nl/assets/ui-pack | CC0 1.0 |
+| Kenney UI sounds | `resources/ui-sfx/*.ogg` | Kenney, UI Audio: https://kenney.nl/assets/ui-audio | CC0 1.0 |
+| Sky HDRIs | `resources/textures/autumn_field_puresky_1k.hdr`, `kloppenheim_07_puresky_1k.hdr`, `mud_road_puresky_1k.hdr` | Poly Haven: https://polyhaven.com/hdris | CC0 1.0 |
+| Road colour map | `models/roads/Textures/colormap.png` | Kenney, City Kit (Roads): https://kenney.nl/assets/city-kit-roads | CC0 1.0 |
+| Pricedown font | `resources/Font/PricedownBl-Regular 900.ttf` | Typodermic Fonts (Ray Larabie): https://typodermicfonts.com/pricedown/ | Typodermic free font license — **to confirm** it allows embedding in a sold game |
+| "Human Base Mesh Male" | the player model in `models/player/player_2.tscn` — **to confirm** | WillHenniker94 on Sketchfab: https://skfb.ly/osL8Z | CC-BY 4.0 (credit: "Human Base Mesh Male" by WillHenniker94) |
+| AdMob plugin icon | `resources/admob-lib/icon.png` | Godot AdMob plugin — **to confirm** | **to confirm** |
+
+## Needs checking
+
+The sources of these files are not recorded yet. Each must be the author's own work, AI-generated,
+or free under a license that allows commercial use (no paid, non-commercial or share-alike assets).
+
+| Files | What is known |
+|---|---|
+| `scenes/citymap.tscn` (city meshes: Staten Island Ferry Terminal, One Financial Square, …) | The README credits Mapbox. Map data from OpenStreetMap is ODbL (share-alike) and Mapbox data has its own terms — **source and license to confirm**. |
+| `scenes/Dodge_Charger.tscn`, `resources/car-textures/*.webp`, `models/Dodge_Charger_002.png` | Car model and textures — source unknown. |
+| `music/songs/Seabase X - No Waves.ogg`, `music/songs/beaach sex chike san.ogg` | The README mentions "our downloaded music pack" — source unknown. |
+| `music/sfx/car-acceleration-inside-car.ogg` | Source unknown. |
+| `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |

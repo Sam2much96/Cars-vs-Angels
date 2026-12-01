@@ -1,20 +1,15 @@
 # ignore ALL files in ANY directory named android
 **/android
 */android
-
-# ignore ALL .cfg Export Preset files
-
-
-
 */android/
-**/.imports/
-**/.godot/
 
-# All Import files
+# Godot's import cache and anything built locally.
+.godot/
+**/.godot/
+build/
+
+# Godot 3 import cache leftovers
+**/.import/
 *.md5
 *.stex
-*.import
 *.ctex
-*.material
-*.glb
-*.gltf
