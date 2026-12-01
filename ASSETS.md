@@ -22,7 +22,7 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 
 | Files | What is known |
 |---|---|
-| `scenes/citymap.tscn` (city meshes: Staten Island Ferry Terminal, One Financial Square, …) | The README credits Mapbox. Map data from OpenStreetMap is ODbL (share-alike) and Mapbox data has its own terms — **source and license to confirm**. |
+| `features/level/*.glb` (the city used by the game) and `scenes/citymap.tscn` (the old, unused map): lower Manhattan buildings, roads and water | The README credits Mapbox. Map data from OpenStreetMap is ODbL (share-alike) and Mapbox data has its own terms — **source and license to confirm**. |
 | `scenes/Dodge_Charger.tscn`, `resources/car-textures/*.webp`, `models/Dodge_Charger_002.png` | Car model and textures — source unknown. |
 | `music/songs/Seabase X - No Waves.ogg`, `music/songs/beaach sex chike san.ogg` | The README mentions "our downloaded music pack" — source unknown. |
 | `music/sfx/car-acceleration-inside-car.ogg` | Source unknown. |

@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" path="res://scenes/Dodge_Charger.tscn" id="1"]
 [ext_resource type="Script" path="res://WorldWeather.gd" id="2"]
-[ext_resource type="PackedScene" path="res://scenes/citymap.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://features/level/level.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://scenes/GameHUD.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/Music.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/Globals.gd" id="6"]
@@ -88,30 +88,27 @@ _data = {
 &"RESET": SubResource("19")
 }
 
-[node name="WorldEnvironment" type="WorldEnvironment" unique_id=1972587299]
+[node name="Main" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("15")
 script = ExtResource("2")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1557837963]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 100, 0)
-
-[node name="Testing Scene" type="Node3D" parent="." unique_id=1390167006]
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Testing Scene" unique_id=12677634]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -51, 9.57194, 0)
-
-[node name="citymap" parent="Testing Scene" unique_id=2084987459 instance=ExtResource("3")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -23.6863, 114.073)
-
-[node name="VehicleBody3D" parent="Testing Scene" unique_id=1304160109 instance=ExtResource("1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -90.9416, 0.0626473, 20.9864)
-
-[node name="GameHUD" parent="." unique_id=923982318 instance=ExtResource("4")]
-
-[node name="Music" parent="." unique_id=901246672 instance=ExtResource("5")]
-
-[node name="Globals" type="Node" parent="." unique_id=1340442715]
-script = ExtResource("6")
-
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1520778911]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="WorldEnvironment"]
 libraries/ = SubResource("AnimationLibrary_torvr")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866025, 0, -0.866025, 0.5, 0, 100, 0)
+shadow_enabled = true
+
+[node name="Level" parent="." instance=ExtResource("3")]
+
+[node name="VehicleBody3D" parent="." instance=ExtResource("1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 2, 22)
+
+[node name="GameHUD" parent="." instance=ExtResource("4")]
+
+[node name="Music" parent="." instance=ExtResource("5")]
+
+[node name="Globals" type="Node" parent="."]
+script = ExtResource("6")

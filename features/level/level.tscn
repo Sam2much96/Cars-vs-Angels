@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/level/level.gd" id="1"]
+[ext_resource type="PackedScene" path="res://features/level/ground_mesh.glb" id="2"]
+[ext_resource type="PackedScene" path="res://features/level/buildings_mesh.glb" id="3"]
+[ext_resource type="PackedScene" path="res://features/level/water_mesh.glb" id="4"]
+[ext_resource type="Shader" path="res://features/level/water.gdshader" id="5"]
+
+[sub_resource type="ShaderMaterial" id="water"]
+shader = ExtResource("5")
+
+[node name="Level" type="Node3D"]
+script = ExtResource("1")
+water_material = SubResource("water")
+
+[node name="Ground" parent="." instance=ExtResource("2")]
+
+[node name="Buildings" parent="." instance=ExtResource("3")]
+
+[node name="Water" parent="." instance=ExtResource("4")]

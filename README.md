@@ -15,6 +15,7 @@ README describing it and the web code it was ported from.
 | Feature | Folder | Web source |
 |---|---|---|
 | Shared context, events, cash and health | [features/core](features/core/README.md) | `src/core/`, `src/UI/ui-score.ts` |
+| City level: ground, buildings, water, collisions | [features/level](features/level/README.md) | `src/Level/ground.ts`, `buildings.ts`, `water.ts` |
 
 ## Controls
 
