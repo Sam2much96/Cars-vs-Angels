@@ -1,0 +1,132 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/title/title_screen.gd" id="1"]
+[ext_resource type="FontFile" path="res://resources/Font/PricedownBl-Regular 900.ttf" id="2"]
+[ext_resource type="Texture2D" path="res://features/title/car_art.png" id="3"]
+
+[sub_resource type="StyleBoxFlat" id="track"]
+bg_color = Color(0.866667, 0.866667, 0.866667, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="fill"]
+bg_color = Color(0.0666667, 0.0666667, 0.0666667, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="LabelSettings" id="word"]
+font = ExtResource("2")
+font_size = 120
+outline_size = 28
+outline_color = Color(0, 0, 0, 1)
+shadow_size = 0
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(10, 12)
+
+[sub_resource type="LabelSettings" id="vs"]
+font = ExtResource("2")
+font_size = 70
+outline_size = 22
+outline_color = Color(0, 0, 0, 1)
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(8, 10)
+
+[sub_resource type="LabelSettings" id="small"]
+font = ExtResource("2")
+font_size = 15
+font_color = Color(0.6, 0.6, 0.6, 1)
+
+[node name="TitleScreen" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Background" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 1)
+
+[node name="Car" type="TextureRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -390.0
+offset_top = -427.0
+offset_right = 390.0
+offset_bottom = 12.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Content" type="VBoxContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 30.0
+offset_bottom = 400.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="Logo" type="VBoxContainer" parent="Root/Content"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -30
+
+[node name="Cars" type="Label" parent="Root/Content/Logo"]
+layout_mode = 2
+text = "CARS"
+label_settings = SubResource("word")
+horizontal_alignment = 1
+
+[node name="Vs" type="Label" parent="Root/Content/Logo"]
+layout_mode = 2
+text = "VS"
+label_settings = SubResource("vs")
+horizontal_alignment = 1
+
+[node name="Angels" type="Label" parent="Root/Content/Logo"]
+layout_mode = 2
+text = "ANGELS"
+label_settings = SubResource("word")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Root/Content"]
+layout_mode = 2
+text = "LOADING..."
+label_settings = SubResource("small")
+horizontal_alignment = 1
+
+[node name="Bar" type="ProgressBar" parent="Root/Content"]
+custom_minimum_size = Vector2(260, 6)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+theme_override_styles/background = SubResource("track")
+theme_override_styles/fill = SubResource("fill")
+show_percentage = false
+
+[node name="Percent" type="Label" parent="Root/Content"]
+layout_mode = 2
+text = "0%"
+label_settings = SubResource("small")
+horizontal_alignment = 1

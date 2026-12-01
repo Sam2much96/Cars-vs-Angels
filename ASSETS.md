@@ -35,5 +35,6 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | `features/birds/bird.glb`, `features/birds/dragon.glb` | Exported with three.js' GLTFExporter (r181), with procedurally named bones — possibly made in code by the author; **source to confirm**. |
 | `features/fps/crosshair.png`, `crosshair-repeater.png`, `hit.png`, `burst.png` | Possibly Kenney's Crosshair Pack (CC0) — **source to confirm**. |
 | `features/fps/blaster.ogg`, `blaster_repeater.ogg`, `weapon_change.ogg` | Source unknown. |
+| `features/title/car_art.png` (the web repo's `car_art_transparent.png`) | Source unknown. |
 | `features/rain/rain_loop.ogg` (the web repo's `rain_loop.ogg`, re-encoded from Opus to Vorbis) | Source unknown. |
 | `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |

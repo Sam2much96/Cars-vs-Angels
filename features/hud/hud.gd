@@ -14,11 +14,8 @@ extends CanvasLayer
 @onready var clockLabel : Label = get_node("TopLeft/time")
 @onready var cashLabel : Label = get_node("TopLeft/cash2")
 @onready var healthLabel : Label = get_node("TopLeft/health")
-@onready var titleUI : Control = get_node("DialogPopup")
 
 func _ready():
-	titleUI.show()
-
 	# The clock ticks every second, like the web version's HH:MM:SS clock.
 	clockTimer.wait_time = 1.0
 	if not clockTimer.timeout.is_connected(update_clock):

@@ -30,6 +30,7 @@ README describing it and the web code it was ported from.
 | Missions: markers, HUD, four missions and four templates | [features/missions](features/missions/README.md) | `src/Missions/` |
 | First-person shooter mode: two blasters, hit marker | [features/fps](features/fps/README.md) | `src/FPS/`, `src/UI/FPSOverlay.tsx` |
 | Minimap: rotating radar with blips | [features/minimap](features/minimap/README.md) | `src/Minimap/Minimap.ts` |
+| Title screen with loading bar | [features/title](features/title/README.md) | `src/UI/TitleScreen.tsx` |
 
 ## Controls
 

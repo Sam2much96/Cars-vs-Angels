@@ -21,5 +21,5 @@ The labels are bound to `Game.cash_changed` and `Game.health_changed`
 The web version draws a heart before the health number; Pricedown has no heart glyph, so the
 number is shown alone, in red, as GTA does.
 
-The `DialogPopup` ("cars vs Angels") is the Godot 3 port's title card; the title screen
+The Godot 3 port's `DialogPopup` title card ("cars vs Angels") is gone; the title screen
 feature replaces it.

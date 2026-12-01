@@ -60,35 +60,6 @@ visible = false
 offset_right = 997.0
 offset_bottom = 615.0
 
-[node name="DialogPopup" type="Control" parent="." unique_id=1061651789]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="ColorRect" type="ColorRect" parent="DialogPopup" unique_id=1681273148]
-layout_mode = 0
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -20.0
-offset_right = 2208.0
-offset_bottom = 836.0
-color = Color(0, 0, 0, 0.376471)
-
-[node name="Label" type="Label" parent="DialogPopup" unique_id=1791800483]
-layout_mode = 0
-offset_left = 467.0
-offset_top = 166.0
-offset_right = 570.0
-offset_bottom = 286.0
-theme = ExtResource("2")
-theme_override_colors/font_color = Color(0.709804, 0.705882, 0.345098, 1)
-text = "cars vs
-Angels"
-horizontal_alignment = 1
 
 [node name="minimap" type="Control" parent="." unique_id=404766361]
 layout_mode = 3
