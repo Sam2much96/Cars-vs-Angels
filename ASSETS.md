@@ -12,6 +12,7 @@ The engine's own built-in resources are not listed.
 | Sky HDRIs | `resources/textures/autumn_field_puresky_1k.hdr`, `kloppenheim_07_puresky_1k.hdr`, `mud_road_puresky_1k.hdr` | Poly Haven: https://polyhaven.com/hdris | CC0 1.0 |
 | Road colour map | `models/roads/Textures/colormap.png` | Kenney, City Kit (Roads): https://kenney.nl/assets/city-kit-roads | CC0 1.0 |
 | Player character | `features/player/cj.glb` | Made with MakeHuman (http://www.makehuman.org): body, afro01, eyebrow001, eyelashes01, brown eye, male_casualsuit01 and shoes03 are MakeHuman system assets | CC0 1.0 (MakeHuman assets) |
+| Civilian skin | `features/npcs/light_skin.png` | MakeHuman system skin (middleage lightskinned female) | CC0 1.0 (MakeHuman assets) |
 | Player animations | inside `features/player/cj.glb` (`walking`, `idle_breathe`, `flying_kick`, `kip_up`) | Mixamo (https://www.mixamo.com) | Mixamo terms of use — **to confirm** they allow the game to be licensed for AI training |
 | Pricedown font | `resources/Font/PricedownBl-Regular 900.ttf` | Typodermic Fonts (Ray Larabie): https://typodermicfonts.com/pricedown/ | Typodermic free font license — **to confirm** it allows embedding in a sold game |
 | "Human Base Mesh Male" | the player model in `models/player/player_2.tscn` — **to confirm** | WillHenniker94 on Sketchfab: https://skfb.ly/osL8Z | CC-BY 4.0 (credit: "Human Base Mesh Male" by WillHenniker94) |

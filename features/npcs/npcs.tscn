@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/npcs/npcs.gd" id="1"]
+[ext_resource type="PackedScene" path="res://features/npcs/npc.tscn" id="2"]
+
+[node name="NPCs" type="Node3D"]
+script = ExtResource("1")
+npc_scene = ExtResource("2")

@@ -288,23 +288,7 @@ func _build_ragdoll() -> void:
 # ── Animation and sound ──────────────────────────────────────────────────────
 
 func _prepare_animations() -> void:
-	# The Mixamo clips move the hips: the idle sits 1.1 m off to the side and the
-	# kick travels 2 m. Pin the pelvis' horizontal position to the walk cycle's so
-	# every clip plays in place, and loop the walk and idle.
-	var walk := _anim.get_animation(ANIM_WALK)
-	var pelvis_path := NodePath(str(_anim.get_node(_anim.root_node).get_path_to(_skeleton)) + ":pelvis")
-	var walk_track := walk.find_track(pelvis_path, Animation.TYPE_POSITION_3D)
-	var anchor: Vector3 = walk.track_get_key_value(walk_track, 0) if walk_track >= 0 else Vector3.ZERO
-	for anim_name in [ANIM_IDLE, ANIM_KICK]:
-		var anim := _anim.get_animation(anim_name)
-		var track := anim.find_track(pelvis_path, Animation.TYPE_POSITION_3D)
-		if track < 0:
-			continue
-		for k in anim.track_get_key_count(track):
-			var p: Vector3 = anim.track_get_key_value(track, k)
-			anim.track_set_key_value(track, k, Vector3(anchor.x, anchor.y, p.z))
-	walk.loop_mode = Animation.LOOP_LINEAR
-	_anim.get_animation(ANIM_IDLE).loop_mode = Animation.LOOP_LINEAR
+	CJModel.prepare_animations(_anim, _skeleton)
 
 
 func _play(anim_name: String, blend := 0.2) -> void:

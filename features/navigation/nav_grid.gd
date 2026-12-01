@@ -94,8 +94,13 @@ func find_path(from: Vector3, to: Vector3) -> Array[Vector3]:
 
 ## A random walkable point inside `rect` (x/z bounds), for wandering.
 func random_walkable_point(rect: Rect2, y := 2.0) -> Vector3:
-	var p := Vector3(randf_range(rect.position.x, rect.end.x), y, randf_range(rect.position.y, rect.end.y))
-	return snap_to_walkable(p)
+	var p := Vector3.ZERO
+	for attempt in 20:
+		p = Vector3(randf_range(rect.position.x, rect.end.x), y, randf_range(rect.position.y, rect.end.y))
+		p = snap_to_walkable(p)
+		if is_walkable(to_cell(p)):
+			return p
+	return p
 
 
 func _nearest_walkable(cell: Vector2i, max_search: int) -> Vector2i:
