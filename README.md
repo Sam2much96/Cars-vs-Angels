@@ -36,6 +36,7 @@ README describing it and the web code it was ported from.
 | Touch controls: floating joysticks, action buttons | [features/touch_controls](features/touch_controls/README.md) | `src/UI/Inputs/`, `src/UI/UI.tsx` |
 | Voice lines with text-to-speech | [features/voice](features/voice/README.md) | `src/Dialogue/VoiceActor.ts` |
 | Inventory: item store, saved with the game | [features/inventory](features/inventory/README.md) | `src/UI/Inventory/Inventory.ts` |
+| Ads and audio focus: mute during ads and in the background | [features/ads](features/ads/README.md) | `game.ts`, `index.html` |
 
 ## Controls
 
