@@ -32,6 +32,7 @@ README describing it and the web code it was ported from.
 | Minimap: rotating radar with blips | [features/minimap](features/minimap/README.md) | `src/Minimap/Minimap.ts` |
 | Title screen with loading bar | [features/title](features/title/README.md) | `src/UI/TitleScreen.tsx` |
 | Pause menu: save, load, FPS counter, physics debug | [features/pause_menu](features/pause_menu/README.md) | `src/UI/PauseMenu.tsx`, `game.ts` |
+| Game over: WASTED, death camera, respawn | [features/game_over](features/game_over/README.md) | `game.ts` `triggerGameOver`, `src/UI/GameOver.tsx` |
 
 ## Controls
 
