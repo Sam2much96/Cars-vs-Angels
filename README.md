@@ -31,6 +31,7 @@ README describing it and the web code it was ported from.
 | First-person shooter mode: two blasters, hit marker | [features/fps](features/fps/README.md) | `src/FPS/`, `src/UI/FPSOverlay.tsx` |
 | Minimap: rotating radar with blips | [features/minimap](features/minimap/README.md) | `src/Minimap/Minimap.ts` |
 | Title screen with loading bar | [features/title](features/title/README.md) | `src/UI/TitleScreen.tsx` |
+| Pause menu: save, load, FPS counter, physics debug | [features/pause_menu](features/pause_menu/README.md) | `src/UI/PauseMenu.tsx`, `game.ts` |
 
 ## Controls
 
@@ -44,6 +45,7 @@ README describing it and the web code it was ported from.
 | Flying kick | X |
 | Start a mission | walk or drive into its coloured marker |
 | First-person mode / fire / switch weapon | V / left mouse button / Q or Tab |
+| Pause menu (save, load, debug) | Esc or the ☰ button |
 
 ## Building
 

@@ -24,8 +24,9 @@ over 0.8 s, as in the web version.
 The web version reports real download progress (`load-progress` events from each GLB) and
 fades on `human-loaded`. Godot loads the whole scene before its first frame, so `main.gd`
 reports the set-up steps — city, vehicle, character, civilians, missions — over the first
-frames through `Game.load_progress`, then emits `Game.world_ready` once a frame has been
-drawn, so the title stays up while the first shaders compile.
+frames through `Game.load_progress`, then emits `Game.world_ready` two frames later, once a
+frame has been drawn, so the title stays up while the first shaders compile. (It waits for
+frames rather than `RenderingServer.frame_post_draw`, which never fires in a headless run.)
 
 The web export's own loading screen (Godot's progress bar while the `.pck` downloads) comes
 before this one.

@@ -19,6 +19,7 @@
 [ext_resource type="PackedScene" path="res://features/minimap/minimap.tscn" id="20"]
 [ext_resource type="Script" path="res://features/title/main.gd" id="21"]
 [ext_resource type="PackedScene" path="res://features/title/title_screen.tscn" id="22"]
+[ext_resource type="PackedScene" path="res://features/pause_menu/pause_menu.tscn" id="23"]
 [ext_resource type="Texture2D" path="res://resources/textures/mud_road_puresky_1k.hdr" id="7"]
 [ext_resource type="Texture2D" path="res://resources/textures/kloppenheim_07_puresky_1k.hdr" id="8"]
 [ext_resource type="Texture2D" path="res://resources/textures/autumn_field_puresky_1k.hdr" id="9"]
@@ -88,5 +89,7 @@ script = ExtResource("10")
 
 [node name="Globals" type="Node" parent="."]
 script = ExtResource("6")
+
+[node name="PauseMenu" parent="." instance=ExtResource("23")]
 
 [node name="TitleScreen" parent="." instance=ExtResource("22")]
