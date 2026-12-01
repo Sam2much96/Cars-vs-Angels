@@ -27,6 +27,7 @@ README describing it and the web code it was ported from.
 | Navigation grid: A* paths around buildings | [features/navigation](features/navigation/README.md) | `src/Nav/NavGrid.ts` |
 | Civilians: wandering, run over, tumbling bodies | [features/npcs](features/npcs/README.md) | `src/Characters/NPC.ts` |
 | Angels: glowing hunters, spawner, death burst | [features/angels](features/angels/README.md) | `src/Characters/Enemy.ts`, `AngelSpawner.ts`, `src/FX/AngelDeathFX.ts` |
+| Missions: markers, HUD, four missions and four templates | [features/missions](features/missions/README.md) | `src/Missions/` |
 
 ## Controls
 
@@ -38,6 +39,7 @@ README describing it and the web code it was ported from.
 | Orbit the camera | J L I K, or right mouse button + drag |
 | Get in / out of the car | E |
 | Flying kick | X |
+| Start a mission | walk or drive into its coloured marker |
 
 ## Building
 

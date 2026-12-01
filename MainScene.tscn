@@ -14,6 +14,7 @@
 [ext_resource type="Script" path="res://features/navigation/navigation.gd" id="15"]
 [ext_resource type="PackedScene" path="res://features/npcs/npcs.tscn" id="16"]
 [ext_resource type="PackedScene" path="res://features/angels/angels.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://features/missions/missions.tscn" id="18"]
 [ext_resource type="Texture2D" path="res://resources/textures/mud_road_puresky_1k.hdr" id="7"]
 [ext_resource type="Texture2D" path="res://resources/textures/kloppenheim_07_puresky_1k.hdr" id="8"]
 [ext_resource type="Texture2D" path="res://resources/textures/autumn_field_puresky_1k.hdr" id="9"]
@@ -69,6 +70,8 @@ script = ExtResource("10")
 [node name="NPCs" parent="." instance=ExtResource("16")]
 
 [node name="Angels" parent="." instance=ExtResource("17")]
+
+[node name="Missions" parent="." instance=ExtResource("18")]
 
 [node name="GameHUD" parent="." instance=ExtResource("4")]
 
