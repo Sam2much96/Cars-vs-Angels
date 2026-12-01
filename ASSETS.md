@@ -14,6 +14,7 @@ The engine's own built-in resources are not listed.
 | Player character | `features/player/cj.glb` | Made with MakeHuman (http://www.makehuman.org): body, afro01, eyebrow001, eyelashes01, brown eye, male_casualsuit01 and shoes03 are MakeHuman system assets | CC0 1.0 (MakeHuman assets) |
 | Civilian skin | `features/npcs/light_skin.png` | MakeHuman system skin (middleage lightskinned female) | CC0 1.0 (MakeHuman assets) |
 | Player animations | inside `features/player/cj.glb` (`walking`, `idle_breathe`, `flying_kick`, `kip_up`) | Mixamo (https://www.mixamo.com) | Mixamo terms of use — **to confirm** they allow the game to be licensed for AI training |
+| Blasters | `features/fps/gun1.glb` (`blaster`), `features/fps/gun2.glb` (`blaster-repeater`) | Names match Kenney's Blaster Kit: https://kenney.nl/assets/blaster-kit — **to confirm** | CC0 1.0 (Kenney) |
 | Pricedown font | `resources/Font/PricedownBl-Regular 900.ttf` | Typodermic Fonts (Ray Larabie): https://typodermicfonts.com/pricedown/ | Typodermic free font license — **to confirm** it allows embedding in a sold game |
 | "Human Base Mesh Male" | the player model in `models/player/player_2.tscn` — **to confirm** | WillHenniker94 on Sketchfab: https://skfb.ly/osL8Z | CC-BY 4.0 (credit: "Human Base Mesh Male" by WillHenniker94) |
 | AdMob plugin icon | `resources/admob-lib/icon.png` | Godot AdMob plugin — **to confirm** | **to confirm** |
@@ -32,5 +33,7 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | `features/player/footsteps.ogg` (the web repo's `walking.ogg`) | Source unknown. |
 | `features/angels/angel.glb` (the web repo's `BiblicallyAcurateAngel.glb`, re-exported without meshopt compression) | Source unknown — **to confirm**. |
 | `features/birds/bird.glb`, `features/birds/dragon.glb` | Exported with three.js' GLTFExporter (r181), with procedurally named bones — possibly made in code by the author; **source to confirm**. |
+| `features/fps/crosshair.png`, `crosshair-repeater.png`, `hit.png`, `burst.png` | Possibly Kenney's Crosshair Pack (CC0) — **source to confirm**. |
+| `features/fps/blaster.ogg`, `blaster_repeater.ogg`, `weapon_change.ogg` | Source unknown. |
 | `features/rain/rain_loop.ogg` (the web repo's `rain_loop.ogg`, re-encoded from Opus to Vorbis) | Source unknown. |
 | `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |

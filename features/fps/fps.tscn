@@ -1,0 +1,160 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/fps/fps_controller.gd" id="1"]
+[ext_resource type="Texture2D" path="res://features/fps/burst.png" id="2"]
+[ext_resource type="AudioStream" path="res://features/fps/weapon_change.ogg" id="3"]
+[ext_resource type="Texture2D" path="res://features/fps/crosshair.png" id="4"]
+[ext_resource type="Texture2D" path="res://features/fps/hit.png" id="5"]
+
+[sub_resource type="StyleBoxFlat" id="round"]
+bg_color = Color(0, 0, 0, 0.6)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.5)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[sub_resource type="StyleBoxFlat" id="fire"]
+bg_color = Color(0.8, 0.1, 0.1, 0.7)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1, 1, 1, 0.6)
+corner_radius_top_left = 40
+corner_radius_top_right = 40
+corner_radius_bottom_right = 40
+corner_radius_bottom_left = 40
+
+[node name="FPS" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Weapon" type="Node3D" parent="."]
+top_level = true
+
+[node name="Muzzle" type="Sprite3D" parent="Weapon"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.22, -0.12, -1.05)
+visible = false
+pixel_size = 0.0006
+billboard = 1
+shaded = false
+no_depth_test = true
+texture = ExtResource("2")
+
+[node name="ShootSound" type="AudioStreamPlayer" parent="."]
+volume_db = -3.0
+max_polyphony = 4
+
+[node name="SwitchSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3")
+volume_db = -4.0
+
+[node name="Overlay" type="CanvasLayer" parent="."]
+layer = 4
+
+[node name="Crosshair" type="TextureRect" parent="Overlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -16.0
+offset_right = 16.0
+offset_bottom = 16.0
+mouse_filter = 2
+texture = ExtResource("4")
+expand_mode = 1
+
+[node name="HitMarker" type="TextureRect" parent="Overlay"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -14.0
+offset_top = -14.0
+offset_right = 14.0
+offset_bottom = 14.0
+mouse_filter = 2
+texture = ExtResource("5")
+expand_mode = 1
+
+[node name="WeaponName" type="Label" parent="Overlay"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -310.0
+offset_right = -24.0
+offset_bottom = -280.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.75)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 6
+theme_override_font_sizes/font_size = 18
+text = "Blaster"
+horizontal_alignment = 2
+
+[node name="Touch" type="Control" parent="Overlay"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+
+[node name="Fire" type="Button" parent="Overlay/Touch"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -104.0
+offset_top = -104.0
+offset_right = -24.0
+offset_bottom = -24.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("fire")
+theme_override_styles/pressed = SubResource("fire")
+theme_override_styles/hover = SubResource("fire")
+text = "FIRE"
+
+[node name="Switch" type="Button" parent="Overlay/Touch"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -172.0
+offset_right = -24.0
+offset_bottom = -120.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+text = "⟳"
+
+[node name="Exit" type="Button" parent="Overlay/Touch"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -76.0
+offset_top = -240.0
+offset_right = -24.0
+offset_bottom = -188.0
+focus_mode = 0
+theme_override_styles/normal = SubResource("round")
+theme_override_styles/pressed = SubResource("round")
+theme_override_styles/hover = SubResource("round")
+text = "✕"

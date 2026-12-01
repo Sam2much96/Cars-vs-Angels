@@ -28,6 +28,7 @@ README describing it and the web code it was ported from.
 | Civilians: wandering, run over, tumbling bodies | [features/npcs](features/npcs/README.md) | `src/Characters/NPC.ts` |
 | Angels: glowing hunters, spawner, death burst | [features/angels](features/angels/README.md) | `src/Characters/Enemy.ts`, `AngelSpawner.ts`, `src/FX/AngelDeathFX.ts` |
 | Missions: markers, HUD, four missions and four templates | [features/missions](features/missions/README.md) | `src/Missions/` |
+| First-person shooter mode: two blasters, hit marker | [features/fps](features/fps/README.md) | `src/FPS/`, `src/UI/FPSOverlay.tsx` |
 
 ## Controls
 
@@ -40,6 +41,7 @@ README describing it and the web code it was ported from.
 | Get in / out of the car | E |
 | Flying kick | X |
 | Start a mission | walk or drive into its coloured marker |
+| First-person mode / fire / switch weapon | V / left mouse button / Q or Tab |
 
 ## Building
 
