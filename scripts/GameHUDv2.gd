@@ -4,41 +4,51 @@
 # *************************************************
 # Features:
 # (1) Game HUD
-# (2) Speedometer
-# (3) Players stats using GTA  style font
-# (4) Input handler
-# *************************************************
-# 
-# 
-# 
+# (2) Clock, cash and health in the GTA style font
+# (3) Bound to the Game autoload's cash/health store (features/core)
 # *************************************************
 
 extends CanvasLayer
 
-# Clock UI handler
 @onready var clockTimer : Timer = get_node("ClockTimer")
 @onready var clockLabel : Label = get_node("TopLeft/time")
+@onready var cashLabel : Label = get_node("TopLeft/cash2")
+@onready var healthLabel : Label = get_node("TopLeft/health")
 @onready var titleUI : Control = get_node("DialogPopup")
 
 func _ready():
-	
 	titleUI.show()
 
-	# connect clock timer node signals
-	if not clockTimer.is_connected("timeout", Callable(self, "update_clock")):
-		clockTimer.connect("timeout", Callable(self, "update_clock"))
+	# The clock ticks every second, like the web version's HH:MM:SS clock.
+	clockTimer.wait_time = 1.0
+	if not clockTimer.timeout.is_connected(update_clock):
+		clockTimer.timeout.connect(update_clock)
+	update_clock()
+
+	Game.cash_changed.connect(_on_cash_changed)
+	Game.health_changed.connect(_on_health_changed)
+	_on_cash_changed(Game.cash)
+	_on_health_changed(Game.health)
 
 
 func update_clock() -> void:
-	# works
-	#print_debug("updating the current clock time")
-	# get curent local time
 	var time = Time.get_datetime_dict_from_system()
-	var hour = str(time.hour).pad_zeros(2)
-	var minute = str(time.minute).pad_zeros(2)
-	#var second = str(time.second).pad_zeros(2)
-	var text = "%s:%s" % [hour, minute]
-	clockLabel.set_text(text)
-	
-	# update the timer to only poll time updates every minute
-	clockTimer.wait_time = 60
+	clockLabel.text = "%02d:%02d:%02d" % [time.hour, time.minute, time.second]
+
+
+func _on_cash_changed(value: int) -> void:
+	cashLabel.text = "$" + format_thousands(value)
+
+
+func _on_health_changed(value: int) -> void:
+	healthLabel.text = str(value)
+
+
+## 1234567 -> "1,234,567" (the web version uses toLocaleString()).
+static func format_thousands(value: int) -> String:
+	var digits := str(abs(value))
+	var out := ""
+	while digits.length() > 3:
+		out = "," + digits.right(3) + out
+		digits = digits.left(digits.length() - 3)
+	return ("-" if value < 0 else "") + digits + out

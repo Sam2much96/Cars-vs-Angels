@@ -1,24 +1,57 @@
-# Cars-vs-Aliens
+# Cars vs Angels
+
+A GTA-style 3D driving game in **Godot 4.7** (Compatibility renderer): drive a car through a
+city, get out and walk, hunt angels, and complete missions.
+
+This branch is the Godot 4 port of the Godot 3.5 game, with the features, textures and assets
+of the web version ([Cars-vs-Angels-web](https://github.com/Sam2much96/Cars-vs-Angels-web),
+Three.js + cannon-es) ported over. The main scene is `MainScene.tscn`.
+
+## Features
+
+Each feature lives in its own folder under `features/`, with its scripts, scenes, assets and a
+README describing it and the web code it was ported from.
+
+| Feature | Folder | Web source |
+|---|---|---|
+| Shared context, events, cash and health | [features/core](features/core/README.md) | `src/core/`, `src/UI/ui-score.ts` |
+
+## Controls
+
+| Action | Keyboard / mouse |
+|---|---|
+| Drive / walk | W A S D or arrow keys |
+
+## Building
+
+- **Play in the editor:** open the folder in Godot 4.7 and press Play.
+- **Web build:** `godot --headless --export-release Web build/web/index.html` (the `Web` preset).
+- **gamerl:** `gamerl.toml` builds the web game on every push to `main` (see `AGENTS.md`).
+
+Asset sources and licenses are listed in [ASSETS.md](ASSETS.md).
+
+---
+
+## History
+
 Cars Vs Aliens, a Mobile Game Made In Godot Engine, Ported From Unity
 
-# To DO:
+### To Do
 (1) Add rock models
 (2) Add Angel model
 (3) Prototype a UI and Title-screen
 (4) Update a Mobile build to itchIO and Playstore with admob ads testing
 (5) Add some music from our downloaded music pack
 
-# Testing Link:
+### Testing Link
 (1) https://play.google.com/store/apps/details?id=com.DefaultCompany.carsvsaliens
 (2) https://play.google.com/apps/testing/com.DefaultCompany.carsvsaliens
 (3) https://play.google.com/store/apps/details?id=com.DefaultCompany.carsvsaliens&hl=en&gl=US
 
-
-# Site and Ads
+### Site and Ads
 (1) https://www.carsvsangels.site/app-ads.txt
 
-# Credits
+### Credits
 (1) "Human Base Mesh Male" (https://skfb.ly/osL8Z) by WillHenniker94 is licensed under Creative Commons Attribution (http://creativecommons.org/licenses/by/4.0/).
 
 (2) Mapbox
-(3)
