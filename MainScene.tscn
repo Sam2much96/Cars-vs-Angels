@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="PackedScene" path="res://scenes/Dodge_Charger.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://features/vehicle/dodge_charger.tscn" id="1"]
 [ext_resource type="Script" path="res://WorldWeather.gd" id="2"]
 [ext_resource type="PackedScene" path="res://features/level/level.tscn" id="3"]
 [ext_resource type="PackedScene" path="res://features/hud/hud.tscn" id="4"]

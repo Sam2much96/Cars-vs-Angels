@@ -17,12 +17,15 @@ README describing it and the web code it was ported from.
 | Shared context, events, cash and health | [features/core](features/core/README.md) | `src/core/`, `src/UI/ui-score.ts` |
 | City level: ground, buildings, water, collisions | [features/level](features/level/README.md) | `src/Level/ground.ts`, `buildings.ts`, `water.ts` |
 | HUD: clock, cash, health | [features/hud](features/hud/README.md) | `src/UI/UI.tsx`, `styles.css` |
+| Vehicle: driving, braking, flight mode, engine sound | [features/vehicle](features/vehicle/README.md) | `src/Vehicle/Vehicle.ts` |
 
 ## Controls
 
 | Action | Keyboard / mouse |
 |---|---|
 | Drive / walk | W A S D or arrow keys |
+| Brake | Space |
+| Fly / land (in the car) | P / O |
 
 ## Building
 
