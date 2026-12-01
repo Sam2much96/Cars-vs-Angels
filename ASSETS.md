@@ -29,4 +29,5 @@ or free under a license that allows commercial use (no paid, non-commercial or s
 | `music/songs/Seabase X - No Waves.ogg`, `music/songs/beaach sex chike san.ogg` | The README mentions "our downloaded music pack" — source unknown. |
 | `music/sfx/car-acceleration-inside-car.ogg` | Source unknown. |
 | `features/player/footsteps.ogg` (the web repo's `walking.ogg`) | Source unknown. |
+| `features/rain/rain_loop.ogg` (the web repo's `rain_loop.ogg`, re-encoded from Opus to Vorbis) | Source unknown. |
 | `models/mc3.jpg`, `resources/textures/SimpleSky.png`, `resources/textures/road-tiled.png`, `icon.png`, `icon_bak2.png` | Source unknown. |

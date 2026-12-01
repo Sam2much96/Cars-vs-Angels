@@ -21,6 +21,7 @@ README describing it and the web code it was ported from.
 | Third-person orbit camera | [features/camera](features/camera/README.md) | `src/Camera/CameraController.ts` |
 | Player on foot: walking, car entry, flying kick, ragdoll | [features/player](features/player/README.md) | `src/Characters/Human.ts` |
 | Day/night cycle: sun, light, sky | [features/day_night](features/day_night/README.md) | `src/Level/Daynightcycle.ts` |
+| Rain: dots and streaks on the GPU, rain sound | [features/rain](features/rain/README.md) | `src/Level/Rain.ts` |
 
 ## Controls
 
