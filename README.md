@@ -18,6 +18,7 @@ README describing it and the web code it was ported from.
 | City level: ground, buildings, water, collisions | [features/level](features/level/README.md) | `src/Level/ground.ts`, `buildings.ts`, `water.ts` |
 | HUD: clock, cash, health | [features/hud](features/hud/README.md) | `src/UI/UI.tsx`, `styles.css` |
 | Vehicle: driving, braking, flight mode, engine sound | [features/vehicle](features/vehicle/README.md) | `src/Vehicle/Vehicle.ts` |
+| Third-person orbit camera | [features/camera](features/camera/README.md) | `src/Camera/CameraController.ts` |
 
 ## Controls
 
@@ -26,6 +27,7 @@ README describing it and the web code it was ported from.
 | Drive / walk | W A S D or arrow keys |
 | Brake | Space |
 | Fly / land (in the car) | P / O |
+| Orbit the camera | J L I K, or right mouse button + drag |
 
 ## Building
 

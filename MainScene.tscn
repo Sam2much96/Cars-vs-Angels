@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" path="res://features/hud/hud.tscn" id="4"]
 [ext_resource type="PackedScene" path="res://scenes/Music.tscn" id="5"]
 [ext_resource type="Script" path="res://scripts/Globals.gd" id="6"]
+[ext_resource type="Script" path="res://features/camera/orbit_camera.gd" id="10"]
 [ext_resource type="Texture2D" path="res://resources/textures/mud_road_puresky_1k.hdr" id="7"]
 [ext_resource type="Texture2D" path="res://resources/textures/kloppenheim_07_puresky_1k.hdr" id="8"]
 [ext_resource type="Texture2D" path="res://resources/textures/autumn_field_puresky_1k.hdr" id="9"]
@@ -105,6 +106,12 @@ shadow_enabled = true
 
 [node name="VehicleBody3D" parent="." instance=ExtResource("1")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 2, 22)
+
+[node name="Camera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -125, 5, 15)
+fov = 75.0
+far = 1000.0
+script = ExtResource("10")
 
 [node name="GameHUD" parent="." instance=ExtResource("4")]
 
