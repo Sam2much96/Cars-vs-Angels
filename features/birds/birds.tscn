@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://features/birds/birds.gd" id="1"]
+[ext_resource type="PackedScene" path="res://features/birds/bird.glb" id="2"]
+
+[node name="Birds" type="Node3D"]
+script = ExtResource("1")
+bird_scene = ExtResource("2")
