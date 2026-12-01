@@ -23,6 +23,7 @@ README describing it and the web code it was ported from.
 | Day/night cycle: sun, light, sky | [features/day_night](features/day_night/README.md) | `src/Level/Daynightcycle.ts` |
 | Rain: dots and streaks on the GPU, rain sound | [features/rain](features/rain/README.md) | `src/Level/Rain.ts` |
 | Birds circling the city, and a dragon scene | [features/birds](features/birds/README.md) | `src/Level/Birds.ts`, `src/Characters/Dragon.ts` |
+| Gems: spinning pickups worth $1 000 | [features/gems](features/gems/README.md) | `src/Level/Gems.ts` |
 
 ## Controls
 
