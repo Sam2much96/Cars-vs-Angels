@@ -42,6 +42,8 @@ var level: Node3D
 var nav_grid: RefCounted
 var angels: Array = []
 var npcs: Array = []
+## The player's items (features/inventory).
+var inventory := Inventory.new()
 
 ## Mobile builds use cheaper settings (fewer particles, smaller minimap), as the web version does.
 var is_mobile: bool = OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios")

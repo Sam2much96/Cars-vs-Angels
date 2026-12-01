@@ -133,6 +133,7 @@ func save_game() -> void:
 		"health": Game.health,
 		"playerPos": _vec(Game.player.global_position) if Game.player else null,
 		"vehiclePos": _vec(Game.vehicle.global_position) if Game.vehicle else null,
+		"items": Game.inventory.get_all_items(),
 	}
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
@@ -149,6 +150,10 @@ func load_game() -> bool:
 		return false
 	Game.cash = int(data.get("cash", Game.cash))
 	Game.health = int(data.get("health", Game.health))
+	if data.get("items") is Dictionary:
+		Game.inventory.clear()
+		for item in data.items:
+			Game.inventory.add(item, int(data.items[item]))
 	if Game.vehicle and data.get("vehiclePos") is Dictionary:
 		if Game.is_driving():
 			Game.vehicle.is_driving = false

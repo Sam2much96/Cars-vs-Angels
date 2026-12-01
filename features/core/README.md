@@ -7,7 +7,7 @@ Port of three pieces of the web version
 
 | Web | Godot |
 |---|---|
-| `src/core/context.ts` — the `GameContext` object passed to every system | `Game.player`, `Game.vehicle`, `Game.camera`, `Game.level`, `Game.nav_grid`, `Game.angels`, `Game.npcs` |
+| `src/core/context.ts` — the `GameContext` object passed to every system | `Game.player`, `Game.vehicle`, `Game.camera`, `Game.level`, `Game.nav_grid`, `Game.angels`, `Game.npcs`, `Game.inventory` |
 | `src/UI/ui-score.ts` — `uiStore` with `setCash` / `setHealth` | `Game.cash` and `Game.health` properties, which emit `cash_changed` / `health_changed` |
 | `window.dispatchEvent(new CustomEvent(...))` | signals on `Game` |
 

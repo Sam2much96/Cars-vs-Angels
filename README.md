@@ -35,6 +35,7 @@ README describing it and the web code it was ported from.
 | Game over: WASTED, death camera, respawn | [features/game_over](features/game_over/README.md) | `game.ts` `triggerGameOver`, `src/UI/GameOver.tsx` |
 | Touch controls: floating joysticks, action buttons | [features/touch_controls](features/touch_controls/README.md) | `src/UI/Inputs/`, `src/UI/UI.tsx` |
 | Voice lines with text-to-speech | [features/voice](features/voice/README.md) | `src/Dialogue/VoiceActor.ts` |
+| Inventory: item store, saved with the game | [features/inventory](features/inventory/README.md) | `src/UI/Inventory/Inventory.ts` |
 
 ## Controls
 

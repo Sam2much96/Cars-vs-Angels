@@ -28,8 +28,10 @@ first-person mode the mouse is released while the menu is open and captured agai
 `cva-save`):
 
 ```json
-{"cash": 6000, "health": 70, "playerPos": {"x": -112, "y": 0, "z": 22}, "vehiclePos": {"x": -125, "y": 0.3, "z": 22}}
+{"cash": 6000, "health": 70, "playerPos": {"x": -112, "y": 0, "z": 22}, "vehiclePos": {"x": -125, "y": 0.3, "z": 22}, "items": {}}
 ```
+
+`items` is the inventory (`Game.inventory`), which the web version does not save.
 
 Loading restores the cash, the health, and puts the player and the car back where they were
 (stopped; a player who was driving is left standing beside the car).
