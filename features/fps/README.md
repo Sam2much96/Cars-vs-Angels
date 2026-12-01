@@ -59,4 +59,4 @@ but never displays.
 - `enable()`, `disable()`, `toggle()`, `fire_start()`, `fire_stop()` and `switch_weapon()`
   are what the buttons call.
 - The touch buttons (FIRE, ⟳, ✕, bottom right as in the web overlay) only show on touch
-  screens.
+  screens. Touches that Godot turns into mouse clicks are ignored, so only FIRE fires there.

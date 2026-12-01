@@ -1,18 +1,11 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://scripts/TouchInput.gd" id="1"]
 [ext_resource type="Theme" path="res://themes/gta_style_theme.theme" id="2"]
 [ext_resource type="Script" path="res://features/hud/hud.gd" id="4"]
 
 [node name="GameHUD" type="CanvasLayer" unique_id=263737226]
 script = ExtResource("4")
 
-[node name="TouchInput" type="Control" parent="." unique_id=175356197]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-script = ExtResource("1")
 
 [node name="TopLeft" type="VBoxContainer" parent="." unique_id=171986245]
 anchors_preset = 1

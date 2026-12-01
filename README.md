@@ -33,6 +33,7 @@ README describing it and the web code it was ported from.
 | Title screen with loading bar | [features/title](features/title/README.md) | `src/UI/TitleScreen.tsx` |
 | Pause menu: save, load, FPS counter, physics debug | [features/pause_menu](features/pause_menu/README.md) | `src/UI/PauseMenu.tsx`, `game.ts` |
 | Game over: WASTED, death camera, respawn | [features/game_over](features/game_over/README.md) | `game.ts` `triggerGameOver`, `src/UI/GameOver.tsx` |
+| Touch controls: floating joysticks, action buttons | [features/touch_controls](features/touch_controls/README.md) | `src/UI/Inputs/`, `src/UI/UI.tsx` |
 
 ## Controls
 
@@ -47,6 +48,9 @@ README describing it and the web code it was ported from.
 | Start a mission | walk or drive into its coloured marker |
 | First-person mode / fire / switch weapon | V / left mouse button / Q or Tab |
 | Pause menu (save, load, debug) | Esc or the ☰ button |
+
+On touch screens: the left half of the screen is a movement joystick, the right half a
+camera joystick, with FPS / Enter / Fly / Land buttons in the bottom-right corner.
 
 ## Building
 

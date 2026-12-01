@@ -96,6 +96,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
 		_yaw -= event.relative.x * MOUSE_SENSITIVITY
 		_pitch = clampf(_pitch - event.relative.y * MOUSE_SENSITIVITY, -PITCH_LIMIT, PITCH_LIMIT)
+	elif event is InputEventMouseButton and event.device == InputEvent.DEVICE_ID_EMULATION:
+		# A touch turned into a click (e.g. on the aim joystick): the FIRE button fires on touch screens.
+		return
 	elif event.is_action_pressed("fire"):
 		fire_start()
 	elif event.is_action_released("fire"):
